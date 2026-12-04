@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rustel: live-code music in your terminal</title>
-<meta name="description" content="Live-code music in your terminal. Rustel is a native engine for the Strudel pattern language. One small binary. No browser. No server.">
+<title>Rustel: native live-coding music engine</title>
+<meta name="description" content="A native Rust engine for live-coding music. Built around the embedded terminal Studio, with CLI, Neovim, VS Code, and a browser app (beta).">
 <meta name="theme-color" content="#14171d">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="240x240">
 <link rel="canonical" href="https://rustel.cc/">
 <meta property="og:title" content="Rustel">
 <meta property="og:site_name" content="Rustel">
-<meta property="og:description" content="Live-code music in your terminal. A native engine for the Strudel pattern language.">
+<meta property="og:description" content="A native Rust engine for live-coding music. Built around the embedded terminal Studio, plus CLI, editors, and Browser (beta).">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rustel.cc/">
 <meta property="og:image" content="https://rustel.cc/og.png">
@@ -29,23 +29,29 @@
 <header>
 <img class="logo" src="logo.svg" width="740" height="180" alt="Rustel">
 
-<h1>Live-code music in your terminal.</h1>
-<p class="lead"><code>rustel</code> is a native engine for the <a href="https://strudel.cc">Strudel</a> pattern language. Use the full-fledged embedded <a href="#studio">Studio</a> for music production and live performance. Or live-code in <a href="#neovim">Neovim</a>, <a href="#vscode">VS Code</a>, or your favorite text editor. <span class="spot">VST3 plugins</span>, MIDI, <span class="spot">Ableton Link</span>, low-latency audio in, OSC for SuperDirt, serial, webcam, and gamepad are built in. One binary. No browser. No server.</p>
-<p class="lead">Already on <a href="https://strudel.cc">strudel.cc</a>? Bring your patterns here. Almost everything from Strudel works. The <a href="https://github.com/tzfm/rustel/blob/main/docs/compatibility.md">compatibility docs</a> describe native support limits and missing or inactive features. Questions, patterns, and feedback live on the <a href="https://discord.gg/C8kAUU48gR">TZFM Discord</a>.</p>
+<h1>A native live-coding music engine.</h1>
+<p class="lead"><code>rustel</code> runs <a href="#languages">Strudel, Tidal, Mondo, and mini-notation</a> natively in an embedded terminal <a href="#studio">Studio</a>, your <a href="#editors">editor</a>, or the <a href="https://app.rustel.cc" target="_blank" rel="noopener noreferrer">browser (beta)</a>. One binary. No server.</p>
+<p class="lead">Fully compatible with <a href="https://strudel.cc">strudel.cc</a> patterns. Bring your code here, check the <a href="https://github.com/tzfm/rustel/blob/main/docs/compatibility.md">compatibility docs</a>, or join the <a href="https://discord.gg/C8kAUU48gR">TZFM Discord</a>.</p>
 </header>
 
 <main>
 
 <section aria-labelledby="install">
 <h2 id="install"><a class="anchor" href="#install" aria-label="Link to Install">#</a> Install</h2>
-<div class="switch" role="group" aria-label="Installation operating system">
+<div class="switch" role="group" aria-label="Installation target">
 <input type="radio" name="os" id="os-macos" checked>
 <input type="radio" name="os" id="os-linux">
 <input type="radio" name="os" id="os-windows">
+<input type="radio" name="os" id="os-vscode">
+<input type="radio" name="os" id="os-neovim">
+<input type="radio" name="os" id="os-browser">
 <div class="tabs">
 <label for="os-macos">macOS</label>
 <label for="os-linux">Linux / WSL</label>
 <label for="os-windows">Windows</label>
+<label for="os-vscode">VS Code</label>
+<label for="os-neovim">Neovim</label>
+<label for="os-browser">Browser (beta)</label>
 </div>
 <div class="cmd" id="cmd-macos">
 <div class="command-line">
@@ -59,7 +65,8 @@
 </button>
 </div>
 <p class="copy-status" id="copy-macos-status" role="status"></p>
-<p>Apple Silicon and Intel. Open a new terminal, then run <code>rustelup</code> to install the engine. Then run <code>rustel studio</code>.</p>
+<p>Open a new terminal, run <code>rustelup</code>, then <code>rustel studio</code> to start.</p>
+<p>Apple Silicon &amp; Intel · <a href="https://github.com/tzfm/rustel/blob/main/rustelup/README.md">Installation guide</a> · <a href="https://github.com/tzfm/rustel/blob/main/docs/building.md">Build from source</a></p>
 </div>
 <div class="cmd" id="cmd-linux">
 <div class="command-line">
@@ -73,7 +80,8 @@
 </button>
 </div>
 <p class="copy-status" id="copy-linux-status" role="status"></p>
-<p>x86_64 and ARM64, including WSL 2. Requires glibc 2.39 or later, ALSA, and libudev. Open a new terminal, then run <code>rustelup</code> to install the engine. Then run <code>rustel studio</code>.</p>
+<p>Open a new terminal, run <code>rustelup</code>, then <code>rustel studio</code> to start.</p>
+<p>x86_64 &amp; ARM64 (including WSL 2) · <a href="https://github.com/tzfm/rustel/blob/main/rustelup/README.md">Installation guide</a> · <a href="https://github.com/tzfm/rustel/blob/main/docs/building.md">Build from source</a></p>
 </div>
 <div class="cmd" id="cmd-windows">
 <div class="command-line">
@@ -87,37 +95,548 @@
 </button>
 </div>
 <p class="copy-status" id="copy-windows-status" role="status"></p>
-<p>Windows 10 or later, x86_64, in PowerShell 5 or later. Open a new terminal, then run <code>rustelup</code> to install the engine. Then run <code>rustel studio</code>.</p>
+<p>Run in PowerShell, then open a new terminal, run <code>rustelup</code>, and <code>rustel studio</code>.</p>
+<p>Windows 10+ x86_64 · <a href="https://github.com/tzfm/rustel/blob/main/rustelup/README.md">Installation guide</a> · <a href="https://github.com/tzfm/rustel/blob/main/docs/building.md">Build from source</a></p>
+</div>
+<div class="cmd" id="cmd-vscode">
+<div class="command-line">
+<pre><code id="install-vscode">code --install-extension tzfm.rustel-vscode</code></pre>
+<button class="copy-button copy-command" type="button" data-copy-target="install-vscode" data-copy-status="copy-vscode-status" data-copy-label="VS Code install command" aria-label="Copy VS Code install command" title="Copy command to clipboard" hidden>
+<svg width="24" height="25" viewBox="0 0 24 25" aria-hidden="true" focusable="false">
+<path d="M18 20h2v3c0 1-1 2-2 2H2c-.998 0-2-1-2-2V5c0-.911.755-1.667 1.667-1.667h5A3.323 3.323 0 0110 0a3.323 3.323 0 013.333 3.333h5C19.245 3.333 20 4.09 20 5v8.333h-2V9H2v14h16v-3zM3 7h14c0-.911-.793-1.667-1.75-1.667H13.5c-.957 0-1.75-.755-1.75-1.666C11.75 2.755 10.957 2 10 2s-1.75.755-1.75 1.667c0 .911-.793 1.666-1.75 1.666H4.75C3.793 5.333 3 6.09 3 7z"/>
+<path d="M4 19h6v2H4zM12 11H4v2h8zM4 17h4v-2H4zM15 15v-3l-4.5 4.5L15 21v-3l8.027-.032L23 15z"/>
+</svg>
+<span class="copy-feedback" aria-hidden="true">Copied!</span>
+</button>
+</div>
+<p class="copy-status" id="copy-vscode-status" role="status"></p>
+<div class="vscode-actions">
+<a class="action-btn" href="https://marketplace.visualstudio.com/items?itemName=tzfm.rustel-vscode">Install from Marketplace →</a>
+<span>Requires <code>rustel</code> on PATH · <a href="https://github.com/tzfm/rustel-vscode">Source</a></span>
 </div>
 </div>
-<p class="aside"><code>rustelup</code> installs into <code>~/.rustel/bin</code>. On Windows that folder is <code>%USERPROFILE%\.rustel\bin</code>. Run the updater again to refresh, or add <code>--version v&lt;version number here&gt;</code> to pin a build. For dependencies and troubleshooting, see the <a href="https://github.com/tzfm/rustel/blob/main/rustelup/README.md">installation guide</a>. To build from source, follow the <a href="https://github.com/tzfm/rustel/blob/main/docs/building.md">build guide</a>.</p>
+<div class="cmd" id="cmd-neovim">
+<div class="command-line">
+<pre class="no-prompt"><code id="install-neovim">{ "tzfm/rustel-neovim", main = "rustel", lazy = false, opts = {} }</code></pre>
+<button class="copy-button copy-command" type="button" data-copy-target="install-neovim" data-copy-status="copy-neovim-status" data-copy-label="Neovim lazy.nvim spec" aria-label="Copy Neovim lazy.nvim spec" title="Copy snippet to clipboard" hidden>
+<svg width="24" height="25" viewBox="0 0 24 25" aria-hidden="true" focusable="false">
+<path d="M18 20h2v3c0 1-1 2-2 2H2c-.998 0-2-1-2-2V5c0-.911.755-1.667 1.667-1.667h5A3.323 3.323 0 0110 0a3.323 3.323 0 013.333 3.333h5C19.245 3.333 20 4.09 20 5v8.333h-2V9H2v14h16v-3zM3 7h14c0-.911-.793-1.667-1.75-1.667H13.5c-.957 0-1.75-.755-1.75-1.666C11.75 2.755 10.957 2 10 2s-1.75.755-1.75 1.667c0 .911-.793 1.666-1.75 1.666H4.75C3.793 5.333 3 6.09 3 7z"/>
+<path d="M4 19h6v2H4zM12 11H4v2h8zM4 17h4v-2H4zM15 15v-3l-4.5 4.5L15 21v-3l8.027-.032L23 15z"/>
+</svg>
+<span class="copy-feedback" aria-hidden="true">Copied!</span>
+</button>
+</div>
+<p class="copy-status" id="copy-neovim-status" role="status"></p>
+<p>Add to your <code>lazy.nvim</code> plugins. Requires Neovim 0.9+ and <code>rustel</code> on PATH. See <a href="https://github.com/tzfm/rustel-neovim">rustel-neovim</a>.</p>
+</div>
+<div class="cmd" id="cmd-browser">
+<div class="browser-line">
+<a class="action-btn" href="https://app.rustel.cc" target="_blank" rel="noopener noreferrer">Open app.rustel.cc →</a>
+<span>WebAssembly · No install</span>
+</div>
+<p>Runs the Rustel engine directly in your browser. This version is currently under development and may contain bugs.</p>
+</div>
+</div>
 </section>
 
-<section aria-labelledby="what">
-<h2 id="what"><a class="anchor" href="#what" aria-label="Link to What you get">#</a> What you get</h2>
+<section aria-labelledby="languages">
+<h2 id="languages"><a class="anchor" href="#languages" aria-label="Link to Languages">#</a> Languages</h2>
+<div class="switch" role="group" aria-label="Score language examples">
+<input type="radio" name="lang" id="lang-strudel" checked>
+<input type="radio" name="lang" id="lang-tidal">
+<input type="radio" name="lang" id="lang-mondo">
+<input type="radio" name="lang" id="lang-mini">
+<div class="tabs">
+<label for="lang-strudel">Strudel (.strudel)</label>
+<label for="lang-tidal">Tidal (.tidal)</label>
+<label for="lang-mondo">Mondo (.mondo)</label>
+<label for="lang-mini">Mini (.mini)</label>
+</div>
+<div class="cmd" id="cmd-strudel">
+<pre class="code-sample"><code><span class="k">$:</span> <span class="f">s</span><span class="p">(</span><span class="s">"bd*2 ~ bd ~"</span><span class="p">).</span><span class="f">gain</span><span class="p">(</span><span class="n">0.85</span><span class="p">)</span>
+<span class="k">$:</span> <span class="f">note</span><span class="p">(</span><span class="s">"c3 e3 g3 b3"</span><span class="p">).</span><span class="f">s</span><span class="p">(</span><span class="s">"sawtooth"</span><span class="p">).</span><span class="f">lpf</span><span class="p">(</span><span class="n">1200</span><span class="p">).</span><span class="f">gain</span><span class="p">(</span><span class="n">0.3</span><span class="p">)</span></code></pre>
+<p>Full Strudel syntax. The file extension picks the language, or switch anytime in Studio or with <code>--lang</code>.</p>
+</div>
+<div class="cmd" id="cmd-tidal">
+<pre class="code-sample"><code><span class="k">d1 $</span> <span class="f">s</span> <span class="s">"bd*2 ~ bd ~"</span> <span class="k">#</span> <span class="f">gain</span> <span class="n">0.85</span>
+<span class="k">d2 $</span> <span class="f">note</span> <span class="s">"c3 e3 g3 b3"</span> <span class="k">#</span> <span class="f">s</span> <span class="s">"sawtooth"</span> <span class="k">#</span> <span class="f">lpf</span> <span class="n">1200</span> <span class="k">#</span> <span class="f">gain</span> <span class="n">0.3</span></code></pre>
+<p>TidalCycles-style Haskell syntax. Same engine, no Strudel syntax required.</p>
+</div>
+<div class="cmd" id="cmd-mondo">
+<pre class="code-sample"><code><span class="k">$</span> <span class="f">s</span> <span class="p">[</span><span class="s">bd*2 ~ bd ~</span><span class="p">]</span> <span class="k">#</span> <span class="f">gain</span> <span class="n">0.85</span>
+<span class="k">$</span> <span class="f">note</span> <span class="p">[</span><span class="s">c3 e3 g3 b3</span><span class="p">]</span> <span class="k">#</span> <span class="f">s</span> <span class="s">sawtooth</span> <span class="k">#</span> <span class="f">lpf</span> <span class="n">1200</span> <span class="k">#</span> <span class="f">gain</span> <span class="n">0.3</span></code></pre>
+<p>Mondo notation with bare brackets and <code>#</code> chains. Runs straight through the native engine.</p>
+</div>
+<div class="cmd" id="cmd-mini">
+<pre class="code-sample"><code><span class="s">bd</span><span class="p">*</span><span class="n">2</span> <span class="p">~</span> <span class="s">bd</span> <span class="p">~,</span> <span class="s">hh</span><span class="p">*</span><span class="n">8</span></code></pre>
+<p>Bare mini-notation with zero boilerplate. Great for quick rhythms and sketches.</p>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="features">
+<h2 id="features"><a class="anchor" href="#features" aria-label="Link to Features">#</a> Features</h2>
 <ul class="features">
-<li><b>Strudel patterns</b>: Patterns, samples, synths, and effects from the Strudel language. See the <a href="https://github.com/tzfm/rustel/blob/main/docs/compatibility.md">compatibility docs</a> for native support and limits.</li>
-<li><b>Native extensions</b>: Standard builds ship extensions from Switch Angel and undefined_aeon. More extensions from other Strudel artists will land natively over time.</li>
-<li><b>KabelSalat graphs</b>: <code>K(...)</code> runs KabelSalat synths and effects through a native graph engine, with patterned inputs, polyphony, and feedback. <code>.FX(K(...))</code> puts a graph on any pattern. The <a href="https://github.com/tzfm/rustel/blob/main/docs/kabelsalat.md">graphs guide</a> holds examples and limits.</li>
-<li><b>Csound instruments</b>: Sequence bundled instruments or custom orchestras with patterns for live playback and audio export. Requires double-precision Csound 6.18 or a later 6.x release. Studio enables native orchestras at startup. One-shot commands require <code>--allow-csound</code>. See the <a href="https://github.com/tzfm/rustel/blob/main/docs/csound.md">Csound guide</a> for setup and limits.</li>
-<li><b>Sound checks</b>: Selected scores render in both engines. Waveforms are compared offline for fixed scores, assets, and settings.</li>
-<li><b>Studio</b>: Terminal editor with live update, visuals, a mixer, and a key reference. A bad update leaves the last good score playing.</li>
-<li><b>Your editor</b>: Run <code>rustel song.strudel --watch</code> and edit in your favorite editor. Audio keeps running across saves. Or use the <a href="https://github.com/tzfm/rustel-neovim">rustel-neovim</a> plugin for Neovim or the <a href="https://github.com/tzfm/rustel-vscode">rustel-vscode</a> extension for VS Code. The built-in language server, <code>rustel lsp --stdio</code>, gives completion, hover docs, and lint diagnostics in any editor with LSP support.</li>
-<li><b>Session tapes</b>: Each installed update is logged with time. Your jam stays on disk. No arm step. No extra save ritual.</li>
-<li><b>Hardware</b>: Speakers, a microphone or other audio input, MIDI, OSC, or serial. MIDI clock or Ableton Link can follow another tempo, or send this set's tempo out.</li>
-<li><b>Offline render</b>: Bounce to WAV or MP3. Same score, assets, and settings on one machine give repeatable output.</li>
-<li><b>Audio thread</b>: Rational cycle math, a native mini-notation parser, and a DSP graph with no allocation on the audio path. SIMD kernels follow your CPU. Low CPU and memory in live play. An error mutes one cycle of one pattern. The clock keeps going.</li>
+<li><b>Four languages</b>: Write scores in Strudel (<code>.strudel</code>), Tidal (<code>.tidal</code>), Mondo (<code>.mondo</code>), or mini-notation (<code>.mini</code>), with full <a href="https://github.com/tzfm/rustel/blob/main/docs/compatibility.md">Strudel compatibility</a> and native Switch Angel extensions.</li>
+<li><b>VST3 plugins</b>: Host instruments (<code>.vsti()</code>) and effects (<code>.vst()</code>) with MIDI CC and patterned modulation (<a href="https://github.com/tzfm/rustel/blob/main/docs/plugins.md">plugins guide</a>).</li>
+<li><b>Synths &amp; graphs</b>: Native <a href="https://github.com/tzfm/rustel/blob/main/docs/kabelsalat.md">KabelSalat</a> DSP graphs, <a href="https://github.com/tzfm/rustel/blob/main/docs/csound.md">Csound</a> orchestras, and <a href="https://github.com/tzfm/rustel/blob/main/docs/talkit.md">Talk It!</a> speech synthesis.</li>
+<li><b>Terminal Studio</b>: Live editor with piano roll, scope, spectrum, <a href="https://github.com/tzfm/rustel/blob/main/docs/hydra.md">Hydra</a> visuals, live knobs, mixer, and optional Vim mode.</li>
+<li><b>Hardware &amp; sync</b>: Low-latency audio in, MIDI (CoreMIDI, ALSA, PipeWire/JACK, Bluetooth), Ableton Link, OSC, serial, webcam, and gamepad.</li>
+<li><b>Tapes &amp; export</b>: Automatic <a href="https://github.com/tzfm/rustel/blob/main/docs/sessions.md">session history</a> on disk plus repeatable offline WAV, MP3, and per-orbit stems.</li>
+<li><b>Native Rust engine</b>: Zero-JS fast path for pure patterns, lock-free DSP with SIMD kernels, and a clock that stays alive on errors.</li>
 </ul>
 </section>
 
 <section aria-labelledby="studio">
-<h2 id="studio"><a class="anchor" href="#studio" aria-label="Link to The studio">#</a> The studio</h2>
-<figure class="studio">
+<h2 id="studio"><a class="anchor" href="#studio" aria-label="Link to Studio">#</a> Studio</h2>
+<div class="showroom" role="group" aria-label="Studio showroom">
+<input type="radio" name="clip" id="clip-overview" checked>
+<input type="radio" name="clip" id="clip-widgets">
+<input type="radio" name="clip" id="clip-visuals">
+<input type="radio" name="clip" id="clip-hydra">
+<input type="radio" name="clip" id="clip-kitty">
+<input type="radio" name="clip" id="clip-themes">
+<input type="radio" name="clip" id="clip-mixer">
+<input type="radio" name="clip" id="clip-input">
+<input type="radio" name="clip" id="clip-midi">
+<input type="radio" name="clip" id="clip-limiter">
+<input type="radio" name="clip" id="clip-mapping">
+<input type="radio" name="clip" id="clip-samples">
+<input type="radio" name="clip" id="clip-sample-rec">
+<input type="radio" name="clip" id="clip-chords">
+<input type="radio" name="clip" id="clip-reference">
+<input type="radio" name="clip" id="clip-generator">
+<input type="radio" name="clip" id="clip-sliders">
+<input type="radio" name="clip" id="clip-split">
+<input type="radio" name="clip" id="clip-syntax">
+<input type="radio" name="clip" id="clip-settings">
+<input type="radio" name="clip" id="clip-tapes">
+<input type="radio" name="clip" id="clip-take">
+<input type="radio" name="clip" id="clip-export">
+
+<div class="clip-nav">
+<label for="clip-overview">Overview</label>
+<label for="clip-widgets">Widgets</label>
+<label for="clip-visuals">Visuals</label>
+<label for="clip-hydra">Hydra</label>
+<label for="clip-kitty">Kitty pixels</label>
+<label for="clip-themes">Themes</label>
+<label for="clip-mixer">Mixer</label>
+<label for="clip-input">Live input</label>
+<label for="clip-midi">MIDI &amp; Link</label>
+<label for="clip-limiter">Limiter</label>
+<label for="clip-mapping">Mapping</label>
+<label for="clip-samples">Samples</label>
+<label for="clip-sample-rec">Record sample</label>
+<label for="clip-chords">Chords &amp; scales</label>
+<label for="clip-reference">Reference</label>
+<label for="clip-generator">Generator</label>
+<label for="clip-sliders">Sliders</label>
+<label for="clip-split">Split</label>
+<label for="clip-syntax">Syntax check</label>
+<label for="clip-settings">Settings</label>
+<label for="clip-tapes">Session tapes</label>
+<label for="clip-take">Record take</label>
+<label for="clip-export">Export</label>
+</div>
+
+<div class="slides">
+
+<article class="slide" id="slide-overview">
+<figure class="shot">
 <video controls muted playsinline loop preload="none" loading="lazy" poster="studio.png" width="1400" height="1056" aria-label="Studio playing a score, with a piano roll and a Braille scope under the pattern.">
 <source src="studio.mp4" type="video/mp4">
 </video>
-<figcaption>Press Ctrl+Enter to update. Same chord as strudel.cc. The piano roll and the scope follow the pattern.</figcaption>
 </figure>
+<div class="slide-pager">
+<label for="clip-export">← Prev</label>
+<span>1 / 23</span>
+<label for="clip-widgets">Next →</label>
+</div>
+<div class="slide-copy">
+<h3>Overview</h3>
+<p>Press Ctrl+Enter to update. Same chord as strudel.cc. The piano roll and the scope follow the pattern.</p>
+</div>
+</article>
+
+<article class="slide" id="slide-widgets">
+<figure class="shot">
+<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/widgets.png" width="700" height="528" aria-label="A visuals dock beside the score, with a scope, a spectrum, and drum events while the pattern plays.">
+<source src="videos/widgets.mp4" type="video/mp4">
+</video>
+</figure>
+<div class="slide-pager">
+<label for="clip-overview">← Prev</label>
+<span>2 / 23</span>
+<label for="clip-visuals">Next →</label>
+</div>
+<div class="slide-copy">
+<h3>Widgets</h3>
+<p>Shift+F1 opens a dock of widgets beside the score. Add a scope, a spectrum, a vectorscope, or the event list. Press <code>a</code> to add one. The pictures move with the music.</p>
+</div>
+</article>
+
+<article class="slide" id="slide-visuals">
+<figure class="shot">
+<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/visuals.png" width="700" height="528" aria-label="A scope, a piano roll, and a spectrum drawn under the score while it plays.">
+<source src="videos/visuals.mp4" type="video/mp4">
+</video>
+</figure>
+<div class="slide-pager">
+<label for="clip-widgets">← Prev</label>
+<span>3 / 23</span>
+<label for="clip-hydra">Next →</label>
+</div>
+<div class="slide-copy">
+<h3>Visuals</h3>
+<p><code>_pianoroll()</code>, <code>_scope()</code>, <code>_spectrum()</code>, <code>_punchcard()</code>, and the rest draw inside the score. The playhead moves with the clock.</p>
+</div>
+</article>
+
+<article class="slide" id="slide-hydra">
+<figure class="shot">
+<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/hydra.png" width="700" height="528" aria-label="A moving Hydra pattern behind the score, light enough that the code stays readable.">
+<source src="videos/hydra.mp4" type="video/mp4">
+</video>
+</figure>
+<div class="slide-pager">
+<label for="clip-visuals">← Prev</label>
+<span>4 / 23</span>
+<label for="clip-kitty">Next →</label>
+</div>
+<div class="slide-copy">
+<h3>Hydra</h3>
+<p><code>await initHydra()</code>, then a chain that ends in <code>.out()</code>, draws behind the code. The picture follows the score. Visuals opacity in Settings sets the strength of the picture.</p>
+</div>
+</article>
+
+<article class="slide" id="slide-kitty">
+<figure class="shot">
+<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/kitty.png" width="700" height="528" aria-label="Cell graphics, then Kitty pixels: Hydra behind the score, with a scope and a piano roll drawn at the terminal's resolution.">
+<source src="videos/kitty.mp4" type="video/mp4">
+</video>
+</figure>
+<div class="slide-pager">
+<label for="clip-hydra">← Prev</label>
+<span>5 / 23</span>
+<label for="clip-themes">Next →</label>
+</div>
+<div class="slide-copy">
+<h3>Kitty pixels</h3>
+<p>Settings, then Advanced, then rendering, set to <code>Kitty pixels</code>. The scope, the piano roll, and Hydra draw as pictures, at the terminal's own resolution. Performance depends on the terminal and the computer.</p>
+</div>
+</article>
+
+<article class="slide" id="slide-themes">
+<figure class="shot">
+<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/themes.png" width="700" height="528" aria-label="Fourteen Studio themes, each held for two seconds while a score plays.">
+<source src="videos/themes.mp4" type="video/mp4">
+</video>
+</figure>
+<div class="slide-pager">
+<label for="clip-kitty">← Prev</label>
+<span>6 / 23</span>
+<label for="clip-mixer">Next →</label>
+</div>
+<div class="slide-copy">
+<h3>Themes</h3>
+<p>Ctrl+T opens the theme list. Arrow to a theme and press Enter. You can edit a theme. A theme can draw a Hydra background.</p>
+</div>
+</article>
+
+<article class="slide" id="slide-mixer">
+<figure class="shot">
+<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/mixer.png" width="700" height="528" aria-label="The mixer with master and orbit meters.">
+<source src="videos/mixer.mp4" type="video/mp4">
+</video>
+</figure>
+<div class="slide-pager">
+<label for="clip-themes">← Prev</label>
+<span>7 / 23</span>
+<label for="clip-input">Next →</label>
+</div>
+<div class="slide-copy">
+<h3>Mixer</h3>
+<p>F4 opens the mixer. The master and each orbit have a meter and a fader. Ctrl+Shift+Up and Ctrl+Shift+Down move the master.</p>
+</div>
+</article>
+
+<article class="slide" id="slide-input">
+<figure class="shot">
+<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/devices.png" width="700" height="528" aria-label="The devices panel on audio out with its latency, then audio in, the mixer input meter, a pattern playing s in, then the output buffer stepping and the round trip following.">
+<source src="videos/devices.mp4" type="video/mp4">
+</video>
+</figure>
+<div class="slide-pager">
+<label for="clip-mixer">← Prev</label>
+<span>8 / 23</span>
+<label for="clip-midi">Next →</label>
+</div>
+<div class="slide-copy">
+<h3>Live input</h3>
+<p>Ctrl+P opens devices. Enter on audio in picks what <code>s("in")</code> plays. F4 meters and scales it. Audio out shows live output and round-trip latency as you adjust the buffer in Settings, Advanced.</p>
+</div>
+</article>
+
+<article class="slide" id="slide-midi">
+<figure class="shot">
+<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/midi.png" width="700" height="528" aria-label="MIDI ports with in and out boxes, a pattern sending with .midi(), then clock out and clock in, and the header tempo locking to an external clock.">
+<source src="videos/midi.mp4" type="video/mp4">
+</video>
+</figure>
+<div class="slide-pager">
+<label for="clip-input">← Prev</label>
+<span>9 / 23</span>
+<label for="clip-limiter">Next →</label>
+</div>
+<div class="slide-copy">
+<h3>MIDI and Link</h3>
+<p>Tick per-port in and out boxes for <code>.midi()</code> and <code>midin()</code>. Send or follow 24 PPQN MIDI clock, or join an Ableton Link session to share tempo, start, and stop across DAWs and rustel instances.</p>
+</div>
+</article>
+
+<article class="slide" id="slide-limiter">
+<figure class="shot">
+<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/limiter.png" width="700" height="528" aria-label="Adding a limiter, moving its ceiling, cycling characters, bypassing it, then typing .limit() in the score.">
+<source src="videos/limiter.mp4" type="video/mp4">
+</video>
+</figure>
+<div class="slide-pager">
+<label for="clip-midi">← Prev</label>
+<span>10 / 23</span>
+<label for="clip-mapping">Next →</label>
+</div>
+<div class="slide-copy">
+<h3>Limiter</h3>
+<p>Open Transport, then Add limiter to set. The master limiter's mixer strip sets the ceiling. Press <code>c</code> to change its mode and <code>b</code> to bypass it. Score-level <code>.limit()</code> is a separate effect.</p>
+</div>
+</article>
+
+<article class="slide" id="slide-mapping">
+<figure class="shot">
+<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/mapping.png" width="700" height="528" aria-label="A mapping slot learning a knob, then the assignment on the grid.">
+<source src="videos/mapping.mp4" type="video/mp4">
+</video>
+</figure>
+<div class="slide-pager">
+<label for="clip-limiter">← Prev</label>
+<span>11 / 23</span>
+<label for="clip-samples">Next →</label>
+</div>
+<div class="slide-copy">
+<h3>Mapping</h3>
+<p>Map twelve slider slots to MIDI knobs, faders, or sticks. Ctrl+L learns a pad to launch a scene immediately or on beat, cycle, or phrase boundaries. Ctrl+Shift+S rewinds from cycle zero.</p>
+</div>
+</article>
+
+<article class="slide" id="slide-samples">
+<figure class="shot">
+<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/samples.png" width="700" height="528" aria-label="Sample search previewing 9000, bd, sd, hh, and oh while a score plays.">
+<source src="videos/samples.mp4" type="video/mp4">
+</video>
+</figure>
+<div class="slide-pager">
+<label for="clip-mapping">← Prev</label>
+<span>12 / 23</span>
+<label for="clip-sample-rec">Next →</label>
+</div>
+<div class="slide-copy">
+<h3>Samples</h3>
+<p>Open Reference with Ctrl+F, then Tab to Samples. Right expands a bank. Space previews. Enter inserts or copies. Drop an audio file or folder on the terminal window to import it.</p>
+</div>
+</article>
+
+<article class="slide" id="slide-sample-rec">
+<figure class="shot">
+<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/sample-rec.png" width="700" height="528" aria-label="REC SAMPLE, then the recording pasted into the score and chopped.">
+<source src="videos/sample-rec.mp4" type="video/mp4">
+</video>
+</figure>
+<div class="slide-pager">
+<label for="clip-samples">← Prev</label>
+<span>13 / 23</span>
+<label for="clip-chords">Next →</label>
+</div>
+<div class="slide-copy">
+<h3>Record a sample</h3>
+<p>Ctrl+H records from your microphone or voice straight into the recordings bank. Ctrl+J pastes the name into the score. Chop that line, update, and the slice plays.</p>
+</div>
+</article>
+
+<article class="slide" id="slide-chords">
+<figure class="shot">
+<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/chords.png" width="700" height="528" aria-label="A chord preview lighting the keyboard, then a scale preview running across it.">
+<source src="videos/chords.mp4" type="video/mp4">
+</video>
+</figure>
+<div class="slide-pager">
+<label for="clip-sample-rec">← Prev</label>
+<span>14 / 23</span>
+<label for="clip-reference">Next →</label>
+</div>
+<div class="slide-copy">
+<h3>Chords and scales</h3>
+<p>Each row draws its notes on a keyboard. Right opens the row. Space plays the chord or the scale. The keys light while it sounds.</p>
+</div>
+</article>
+
+<article class="slide" id="slide-reference">
+<figure class="shot">
+<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/reference.png" width="700" height="528" aria-label="The reference list for lpf, then that function's arguments, then the list again.">
+<source src="videos/reference.mp4" type="video/mp4">
+</video>
+</figure>
+<div class="slide-pager">
+<label for="clip-chords">← Prev</label>
+<span>15 / 23</span>
+<label for="clip-generator">Next →</label>
+</div>
+<div class="slide-copy">
+<h3>Reference</h3>
+<p>Ctrl+D opens documentation for the function at the caret. Ctrl+F shows names, values, or functions that fit the caret position, or opens the reference to browse and search.</p>
+</div>
+</article>
+
+<article class="slide" id="slide-generator">
+<figure class="shot">
+<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/generator.png" width="700" height="528" aria-label="The generator builds a part, the code is copied and pasted into the score, then an example is taken.">
+<source src="videos/generator.mp4" type="video/mp4">
+</video>
+</figure>
+<div class="slide-pager">
+<label for="clip-reference">← Prev</label>
+<span>16 / 23</span>
+<label for="clip-sliders">Next →</label>
+</div>
+<div class="slide-copy">
+<h3>Generator and examples</h3>
+<p>The generator tab builds a part from a musical direction. The examples tab holds parts, tracks, sound design, and Hydra sketches. Space previews and <code>c</code> copies the code.</p>
+</div>
+</article>
+
+<article class="slide" id="slide-sliders">
+<figure class="shot">
+<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/slider.png" width="700" height="528" aria-label="A slider in the score, then that fader moving on the mixer.">
+<source src="videos/slider.mp4" type="video/mp4">
+</video>
+</figure>
+<div class="slide-pager">
+<label for="clip-generator">← Prev</label>
+<span>17 / 23</span>
+<label for="clip-split">Next →</label>
+</div>
+<div class="slide-copy">
+<h3>Sliders</h3>
+<p>Ctrl+J on a number offers to make a slider. After you update, the fader sits in the score and also shows up on the mixer so you can reach it without scrolling.</p>
+</div>
+</article>
+
+<article class="slide" id="slide-split">
+<figure class="shot">
+<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/split.png" width="700" height="528" aria-label="The editor split across two scenes, then the sounding scene switching.">
+<source src="videos/split.mp4" type="video/mp4">
+</video>
+</figure>
+<div class="slide-pager">
+<label for="clip-sliders">← Prev</label>
+<span>18 / 23</span>
+<label for="clip-syntax">Next →</label>
+</div>
+<div class="slide-copy">
+<h3>Split</h3>
+<p>Ctrl+E splits the editor across two scenes. F10 moves the caret across. Update either pane with Ctrl+Enter or F5 to hand the sound over cleanly.</p>
+</div>
+</article>
+
+<article class="slide" id="slide-syntax">
+<figure class="shot">
+<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/lint.png" width="700" height="528" aria-label="A typo underlined as you pause, then syntax check cycling through full, on update, and off.">
+<source src="videos/lint.mp4" type="video/mp4">
+</video>
+</figure>
+<div class="slide-pager">
+<label for="clip-split">← Prev</label>
+<span>19 / 23</span>
+<label for="clip-settings">Next →</label>
+</div>
+<div class="slide-copy">
+<h3>Syntax check</h3>
+<p>Studio checks the score as you pause, underlining bad calls and naming fixes in the footer. Choose <code>full</code>, <code>on update</code>, or <code>off</code> in Settings.</p>
+</div>
+</article>
+
+<article class="slide" id="slide-settings">
+<figure class="shot">
+<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/settings.png" width="700" height="528" aria-label="The settings sheet open on playback and look.">
+<source src="videos/settings.mp4" type="video/mp4">
+</video>
+</figure>
+<div class="slide-pager">
+<label for="clip-syntax">← Prev</label>
+<span>20 / 23</span>
+<label for="clip-tapes">Next →</label>
+</div>
+<div class="slide-copy">
+<h3>Settings</h3>
+<p>Ctrl+O opens settings. Playback, look, samples, controllers, and key bindings are in there. Tab changes page.</p>
+</div>
+</article>
+
+<article class="slide" id="slide-tapes">
+<figure class="shot">
+<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/tapes.png" width="700" height="528" aria-label="A playing score, then its session tape: four saves, each block opened in turn.">
+<source src="videos/tapes.mp4" type="video/mp4">
+</video>
+</figure>
+<div class="slide-pager">
+<label for="clip-settings">← Prev</label>
+<span>21 / 23</span>
+<label for="clip-take">Next →</label>
+</div>
+<div class="slide-copy">
+<h3>Session tapes</h3>
+<p>The first successful update creates a tape in the set's <code>sessions/</code> folder recording accepted scores, timing, slider changes, and stops. Open from the set panel or replay from the shell.</p>
+<pre class="shell"><span class="prompt">$</span> <code>rustel replay tonight.rustel-session</code>
+<span class="prompt">$</span> <code>rustel replay tonight.rustel-session --from 600</code></pre>
+</div>
+</article>
+
+<article class="slide" id="slide-take">
+<figure class="shot">
+<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/take.png" width="700" height="528" aria-label="A take recording, with the minimap along the right edge.">
+<source src="videos/take.mp4" type="video/mp4">
+</video>
+</figure>
+<div class="slide-pager">
+<label for="clip-tapes">← Prev</label>
+<span>22 / 23</span>
+<label for="clip-export">Next →</label>
+</div>
+<div class="slide-copy">
+<h3>Record a take</h3>
+<p>Shift+F11 records the master mix to a 24-bit stereo WAV in <code>~/.rustel/recordings/</code>. Press the chord again to finish, or use Transport → Reveal last export or take.</p>
+</div>
+</article>
+
+<article class="slide" id="slide-export">
+<figure class="shot">
+<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/export.png" width="700" height="528" aria-label="A cat in ASCII and mixer orbits in a dock across the top, then the export sheet.">
+<source src="videos/export.mp4" type="video/mp4">
+</video>
+</figure>
+<div class="slide-pager">
+<label for="clip-take">← Prev</label>
+<span>23 / 23</span>
+<label for="clip-overview">Next →</label>
+</div>
+<div class="slide-copy">
+<h3>Export</h3>
+<p>Ctrl+Shift+X exports the focused scene. Choose a length in cycles or run until the sound falls quiet. Pick wav or mp3, with the limiter riding along.</p>
+</div>
+</article>
+
+</div>
+</div>
 <dl class="basics">
 <dt>Ctrl+Enter</dt><dd>Update and play. Strudel's update chord. A bad update leaves the last good score playing. Ctrl+. stops.</dd>
 <dt>keyboard</dt><dd>Everything is reachable from the keyboard. The mouse works too. Keyboard-only is the easier grip in a live set.</dd>
@@ -128,292 +647,21 @@
 </dl>
 </section>
 
-<section aria-labelledby="gallery">
-<h2 id="gallery"><a class="anchor" href="#gallery" aria-label="Link to In the studio">#</a> In the studio</h2>
-<div class="gallery">
-
-<article class="row" id="widgets">
-<div>
-<h3>Widgets <a class="anchor" href="#widgets" aria-label="Link to Widgets">#</a></h3>
-<p>Shift+F1 opens a dock of widgets beside the score. Add a scope, a spectrum, a vectorscope, or the event list. Press <code>a</code> to add one. The pictures move with the music.</p>
+<section aria-labelledby="editors">
+<h2 id="editors"><a class="anchor" href="#editors" aria-label="Link to Command line, editors and browser">#</a> Command line, editors &amp; browser</h2>
+<div class="showroom" role="group" aria-label="Command line, editors and browser">
+<input type="radio" name="ed" id="ed-cli" checked>
+<input type="radio" name="ed" id="ed-neovim">
+<input type="radio" name="ed" id="ed-vscode">
+<input type="radio" name="ed" id="ed-browser">
+<div class="tabs">
+<label for="ed-cli">Command line</label>
+<label for="ed-neovim">Neovim</label>
+<label for="ed-vscode">VS Code &amp; LSP</label>
+<label for="ed-browser">Browser (beta)</label>
 </div>
-<figure class="shot">
-<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/widgets.png" width="700" height="528" aria-label="A visuals dock beside the score, with a scope, a spectrum, and drum events while the pattern plays.">
-<source src="videos/widgets.mp4" type="video/mp4">
-</video>
-</figure>
-</article>
 
-<article class="row" id="themes">
-<div>
-<h3>Themes <a class="anchor" href="#themes" aria-label="Link to Themes">#</a></h3>
-<p>Ctrl+T opens the theme list. Arrow to a theme and press Enter. You can edit a theme. A theme can draw a Hydra background.</p>
-</div>
-<figure class="shot">
-<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/themes.png" width="700" height="528" aria-label="Fourteen Studio themes, each held for two seconds while a score plays.">
-<source src="videos/themes.mp4" type="video/mp4">
-</video>
-</figure>
-</article>
-
-<article class="row" id="tapes">
-<div>
-<h3>Session tapes <a class="anchor" href="#tapes" aria-label="Link to Session tapes">#</a></h3>
-<p>The first successful update creates a tape in the set's <code>sessions/</code> folder. It records accepted scores, timing, slider changes, and stops. To capture the audio, record a take. Open a tape from the set panel, or replay it from the shell.</p>
-<pre class="shell"><span class="prompt">$</span> <code>rustel replay tonight.rustel-session</code>
-
-<span class="prompt">$</span> <code>rustel replay tonight.rustel-session --from 600</code></pre>
-<p>Add <code>--from 600</code> to start ten minutes in. For sound on disk, record a take or export a bounce.</p>
-</div>
-<figure class="shot">
-<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/tapes.png" width="700" height="528" aria-label="A playing score, then its session tape: four saves, each block opened in turn.">
-<source src="videos/tapes.mp4" type="video/mp4">
-</video>
-</figure>
-</article>
-
-<article class="row" id="samples">
-<div>
-<h3>Samples <a class="anchor" href="#samples" aria-label="Link to Samples">#</a></h3>
-<p>Open Reference with Ctrl+F, then use Tab to reach Samples. Right expands a bank. Space starts or stops a preview. Enter inserts or copies the selection, as shown in the footer. Drop an audio file or folder on the terminal window running Studio to import it.</p>
-</div>
-<figure class="shot">
-<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/samples.png" width="700" height="528" aria-label="Sample search previewing 9000, bd, sd, hh, and oh while a score plays.">
-<source src="videos/samples.mp4" type="video/mp4">
-</video>
-</figure>
-</article>
-
-<article class="row" id="chords">
-<div>
-<h3>Chords and scales <a class="anchor" href="#chords" aria-label="Link to Chords and scales">#</a></h3>
-<p>Chords and scales are the next two tabs. Each row draws its notes on a keyboard. Right opens the row. Space plays the chord or the scale. The keys light while it sounds.</p>
-</div>
-<figure class="shot">
-<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/chords.png" width="700" height="528" aria-label="A chord preview lighting the keyboard, then a scale preview running across it.">
-<source src="videos/chords.mp4" type="video/mp4">
-</video>
-</figure>
-</article>
-
-<article class="row" id="reference">
-<div>
-<h3>Reference <a class="anchor" href="#reference" aria-label="Link to Reference">#</a></h3>
-<p>Ctrl+D opens documentation for the function at the caret. Ctrl+F shows names, values, or functions that fit the caret position; outside a call, it opens the reference to browse and search. Enter uses the selection, as shown in the footer.</p>
-</div>
-<figure class="shot">
-<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/reference.png" width="700" height="528" aria-label="The reference list for lpf, then that function's arguments, then the list again.">
-<source src="videos/reference.mp4" type="video/mp4">
-</video>
-</figure>
-</article>
-
-<article class="row" id="visuals">
-<div>
-<h3>Visuals <a class="anchor" href="#visuals" aria-label="Link to Visuals">#</a></h3>
-<p><code>_pianoroll()</code>, <code>_scope()</code>, <code>_spectrum()</code>, <code>_punchcard()</code>, and the rest draw inside the score. The playhead moves with the clock.</p>
-</div>
-<figure class="shot">
-<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/visuals.png" width="700" height="528" aria-label="A scope, a piano roll, and a spectrum drawn under the score while it plays.">
-<source src="videos/visuals.mp4" type="video/mp4">
-</video>
-</figure>
-</article>
-
-<article class="row" id="generator">
-<div>
-<h3>Generator and examples <a class="anchor" href="#generator" aria-label="Link to Generator and examples">#</a></h3>
-<p>The generator tab builds a part from a musical direction. The examples tab holds parts, tracks, sound design, and Hydra sketches. In either tab, Space previews the music and <code>c</code> copies the code. Paste it into the editor, then update the score to play it.</p>
-</div>
-<figure class="shot">
-<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/generator.png" width="700" height="528" aria-label="The generator builds a part, the code is copied and pasted into the score, then an example is taken.">
-<source src="videos/generator.mp4" type="video/mp4">
-</video>
-</figure>
-</article>
-
-<article class="row" id="mixer">
-<div>
-<h3>Mixer <a class="anchor" href="#mixer" aria-label="Link to Mixer">#</a></h3>
-<p>F4 opens the mixer. The master and each orbit have a meter and a fader. Ctrl+Shift+Up and Ctrl+Shift+Down move the master.</p>
-</div>
-<figure class="shot">
-<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/mixer.png" width="700" height="528" aria-label="The mixer with master and orbit meters.">
-<source src="videos/mixer.mp4" type="video/mp4">
-</video>
-</figure>
-</article>
-
-<article class="row" id="input">
-<div>
-<h3>Live input <a class="anchor" href="#input" aria-label="Link to Live input">#</a></h3>
-<p>Ctrl+P opens devices. Enter on audio in makes the highlighted row what <code>s("in")</code> plays. <code>none</code> turns the input off. F4 opens the mixer. The <code>in</code> strip meters that input, and its fader sets the gain. <code>s("in")</code> plays channel 0. <code>s("in:1")</code> plays the next channel. <code>s("in").lpf(700)</code> filters the input.</p>
-<p>Audio out prints the delay under the list: the output, and the round trip once an input is open. The output is how long the sound takes to reach the speaker. The round trip is the return, how long audio in takes to come back with the effect on it. Settings, then Advanced, then audio out latency, sets the output buffer. A smaller buffer shortens that return, if the computer can take it. Both lines follow it.</p>
-</div>
-<figure class="shot">
-<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/devices.png" width="700" height="528" aria-label="The devices panel on audio out with its latency, then audio in, the mixer input meter, a pattern playing s in, then the output buffer stepping and the round trip following.">
-<source src="videos/devices.mp4" type="video/mp4">
-</video>
-</figure>
-</article>
-
-<article class="row" id="midi">
-<div>
-<h3>MIDI and Link <a class="anchor" href="#midi" aria-label="Link to MIDI and Link">#</a></h3>
-<p>The midi tab gives each port an in box and an out box. Left and right pick the column. Space ticks it. <code>.midi()</code> sends on a ticked out. <code>midin()</code> reads a ticked in.</p>
-<p>Clock out sends this set's tempo, 24 pulses a beat, with start and stop. Clock in follows another machine. The header shows <code>⇄</code> and the bpm it locked. You still start the score.</p>
-<p>The link tab joins an Ableton Link session. Tempo, start, and stop are shared with the other participants, DAWs or rustel instances on the local network or the same machine. A session that starts playing starts the set. One that stops stops it. Joining releases the clock in.</p>
-</div>
-<figure class="shot">
-<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/midi.png" width="700" height="528" aria-label="MIDI ports with in and out boxes, a pattern sending with .midi(), then clock out and clock in, and the header tempo locking to an external clock.">
-<source src="videos/midi.mp4" type="video/mp4">
-</video>
-</figure>
-</article>
-
-<article class="row" id="limiter">
-<div>
-<h3>Limiter <a class="anchor" href="#limiter" aria-label="Link to Limiter">#</a></h3>
-<p>Open Transport, then Add limiter to set. The master limiter's mixer strip sets the ceiling. Press <code>c</code> to change its mode and <code>b</code> to bypass it. The set remembers the limiter. The score-level <code>.limit()</code> is a separate effect.</p>
-</div>
-<figure class="shot">
-<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/limiter.png" width="700" height="528" aria-label="Adding a limiter, moving its ceiling, cycling characters, bypassing it, then typing .limit() in the score.">
-<source src="videos/limiter.mp4" type="video/mp4">
-</video>
-</figure>
-</article>
-
-<article class="row" id="settings">
-<div>
-<h3>Settings <a class="anchor" href="#settings" aria-label="Link to Settings">#</a></h3>
-<p>Ctrl+O opens settings. Playback, look, samples, controllers, and key bindings are in there. Tab changes page.</p>
-</div>
-<figure class="shot">
-<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/settings.png" width="700" height="528" aria-label="The settings sheet open on playback and look.">
-<source src="videos/settings.mp4" type="video/mp4">
-</video>
-</figure>
-</article>
-
-<article class="row" id="syntax">
-<div>
-<h3>Syntax check <a class="anchor" href="#syntax" aria-label="Link to Syntax check">#</a></h3>
-<p>Studio checks the score as you write. A pause after typing stops, and a bad call is underlined. The header counts the problems. The footer names the first one, often with a suggestion.</p>
-<p>Settings, then syntax check, picks the mode. <code>full</code> marks errors while you type. That is the default. <code>on update</code> marks them only when an update is refused. <code>off</code> leaves the editor unmarked. An update still refuses a bad score, and the footer and the log still say why.</p>
-</div>
-<figure class="shot">
-<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/lint.png" width="700" height="528" aria-label="A typo underlined as you pause, then syntax check cycling through full, on update, and off.">
-<source src="videos/lint.mp4" type="video/mp4">
-</video>
-</figure>
-</article>
-
-<article class="row" id="mapping">
-<div>
-<h3>Mapping <a class="anchor" href="#mapping" aria-label="Link to Mapping">#</a></h3>
-<p>Tab to Mapping on the settings sheet. Twelve slots sit in a grid. Enter on a slot, then move a MIDI knob, a fader, or a stick. That control drives the matching slider.</p>
-<p>Ctrl+L learns a pad for the scene you are on. Hit the pad. That pad launches the scene, the way a Maschine Mk3 pad fires a sound. Launch on, at the top of Settings, chooses the line it waits for. Off means the scene starts now. Beat, cycle, or a phrase waits.</p>
-<p>Rewind update is Ctrl+Shift+S. The scene plays from cycle zero. Ctrl+Shift+U keeps rewind on that scene, so every launch starts there.</p>
-</div>
-<figure class="shot">
-<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/mapping.png" width="700" height="528" aria-label="A mapping slot learning a knob, then the assignment on the grid.">
-<source src="videos/mapping.mp4" type="video/mp4">
-</video>
-</figure>
-</article>
-
-<article class="row" id="split">
-<div>
-<h3>Split <a class="anchor" href="#split" aria-label="Link to Split">#</a></h3>
-<p>Ctrl+E splits the editor. The other pane opens the next scene. With one scene in the set, Ctrl+E makes the second. F10 moves the caret across. You edit both.</p>
-<p>Update the pane you want to hear. Ctrl+Enter and F5 both do that. The title marks the sounding scene. Hop to the other pane and update, and that scene takes the sound. Ctrl+E again closes the split. Both scenes stay in the set.</p>
-</div>
-<figure class="shot">
-<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/split.png" width="700" height="528" aria-label="The editor split across two scenes, then the sounding scene switching.">
-<source src="videos/split.mp4" type="video/mp4">
-</video>
-</figure>
-</article>
-
-<article class="row" id="hydra">
-<div>
-<h3>Hydra <a class="anchor" href="#hydra" aria-label="Link to Hydra">#</a></h3>
-<p><code>await initHydra()</code>, then a chain that ends in <code>.out()</code>, draws behind the code. The picture follows the score. Visuals opacity in Settings sets the strength of the picture.</p>
-</div>
-<figure class="shot">
-<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/hydra.png" width="700" height="528" aria-label="A moving Hydra pattern behind the score, light enough that the code stays readable.">
-<source src="videos/hydra.mp4" type="video/mp4">
-</video>
-</figure>
-</article>
-
-<article class="row" id="kitty">
-<div>
-<h3>Kitty pixels <a class="anchor" href="#kitty" aria-label="Link to Kitty pixels">#</a></h3>
-<p>Settings, then Advanced, then rendering, set to <code>Kitty pixels</code>. The scope, the piano roll, and Hydra draw as pictures, at the terminal's own resolution. Kitty draws them that way.</p>
-<p>Performance is not guaranteed. It depends on the terminal's implementation and on the computer.</p>
-</div>
-<figure class="shot">
-<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/kitty.png" width="700" height="528" aria-label="Cell graphics, then Kitty pixels: Hydra behind the score, with a scope and a piano roll drawn at the terminal's resolution.">
-<source src="videos/kitty.mp4" type="video/mp4">
-</video>
-</figure>
-</article>
-
-<article class="row" id="take">
-<div>
-<h3>Record a take <a class="anchor" href="#take" aria-label="Link to Record a take">#</a></h3>
-<p>Shift+F11 records the master mix. The header shows the running take. Press the chord again to finish. Studio writes a 24-bit stereo WAV to the recordings folder, which defaults to <code>~/.rustel/recordings/</code>. Change the folder in Settings, or use Transport → Reveal last export or take to find the file.</p>
-</div>
-<figure class="shot">
-<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/take.png" width="700" height="528" aria-label="A take recording, with the minimap along the right edge.">
-<source src="videos/take.mp4" type="video/mp4">
-</video>
-</figure>
-</article>
-
-<article class="row" id="export">
-<div>
-<h3>Export <a class="anchor" href="#export" aria-label="Link to Export">#</a></h3>
-<p>The visuals dock sits across the top, with a cat in ASCII and the mixer orbits under it. Ctrl+Shift+X exports the focused scene. Choose a length in cycles, or run until the sound falls quiet. Pick wav or mp3. The limiter can ride along. Enter writes the file.</p>
-<p>Transport, then Reveal last export or take, opens that file's folder. A take is the live master. Export renders the scene to a file.</p>
-</div>
-<figure class="shot">
-<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/export.png" width="700" height="528" aria-label="A cat in ASCII and mixer orbits in a dock across the top, then the export sheet.">
-<source src="videos/export.mp4" type="video/mp4">
-</video>
-</figure>
-</article>
-
-<article class="row" id="sample-rec">
-<div>
-<h3>Record a sample <a class="anchor" href="#sample-rec" aria-label="Link to Record a sample">#</a></h3>
-<p>Ctrl+H records from your microphone or voice. Press it again to finish. The take lands in the recordings bank, ready to use right away. Ctrl+J pastes the name into the score. Chop that line, then update, and the slice plays.</p>
-</div>
-<figure class="shot">
-<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/sample-rec.png" width="700" height="528" aria-label="REC SAMPLE, then the recording pasted into the score and chopped.">
-<source src="videos/sample-rec.mp4" type="video/mp4">
-</video>
-</figure>
-</article>
-
-<article class="row" id="sliders">
-<div>
-<h3>Sliders <a class="anchor" href="#sliders" aria-label="Link to Sliders">#</a></h3>
-<p>Ctrl+J on a number offers to make a slider. After you update, the fader sits in the score. Every slider in the score also shows up on the mixer, so you can reach them without scrolling the score.</p>
-</div>
-<figure class="shot">
-<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/slider.png" width="700" height="528" aria-label="A slider in the score, then that fader moving on the mixer.">
-<source src="videos/slider.mp4" type="video/mp4">
-</video>
-</figure>
-</article>
-
-</div>
-</section>
-
-<section aria-labelledby="terminal">
-<h2 id="terminal"><a class="anchor" href="#terminal" aria-label="Link to The command line">#</a> The command line</h2>
+<div class="ed-panel" id="panel-cli">
 <p>Run the engine from a shell. Watch a file. Bounce a render. Query a cycle. Open Studio.</p>
 <pre class="shell"><span class="c"># play and reload on each stable save</span>
 <span class="prompt">$</span> <code>rustel song.strudel --watch</code>
@@ -421,52 +669,81 @@
 <span class="c"># bounce a render</span>
 <span class="prompt">$</span> <code>rustel render song.strudel -o take.wav --format scalar-wav --duration 60</code>
 
-<span class="c"># check a score without sound</span>
+<span class="c"># check, replay, inspect devices, or query JSON</span>
 <span class="prompt">$</span> <code>rustel check song.strudel</code>
-
-<span class="c"># replay a jam from its session tape</span>
 <span class="prompt">$</span> <code>rustel replay tonight.rustel-session</code>
-
-<span class="c"># list audio and MIDI devices</span>
 <span class="prompt">$</span> <code>rustel devices</code>
-
-<span class="c"># print one cycle as JSON</span>
 <span class="prompt">$</span> <code>rustel query -e 'note<span class="p">(</span><span class="s">&quot;c e g&quot;</span><span class="p">).</span>s<span class="p">(</span><span class="s">&quot;piano&quot;</span><span class="p">)</span>' --json</code>
 
-<span class="c"># install shell completion</span>
-<span class="prompt">$</span> <code>rustel completions --install</code>
-
-<span class="c"># open Studio on your last set (creates one on first use)</span>
-<span class="prompt">$</span> <code>rustel studio</code>
-
-<span class="c"># open a score file (starter score if the path is new)</span>
-<span class="prompt">$</span> <code>rustel studio song.strudel</code>
-
-<span class="c"># open a set folder</span>
-<span class="prompt">$</span> <code>rustel studio set/</code></pre>
+<span class="c"># open Studio</span>
+<span class="prompt">$</span> <code>rustel studio</code></pre>
 <figure class="shot">
 <video controls muted playsinline loop preload="none" loading="lazy" poster="videos/cli.png" width="700" height="528" aria-label="rustel --help, then vim above rustel --watch, then an export that stops on silence.">
 <source src="videos/cli.mp4" type="video/mp4">
 </video>
 </figure>
-</section>
+</div>
 
-<section aria-labelledby="neovim">
-<h2 id="neovim"><a class="anchor" href="#neovim" aria-label="Link to Neovim">#</a> Neovim</h2>
+<div class="ed-panel" id="panel-neovim">
 <p>The <a href="https://github.com/tzfm/rustel-neovim">rustel-neovim</a> plugin plays the buffer you have open. Syntax colors the score. Active notes light up as they sound. Scope, piano roll, spectrum, and spiral draw in the buffer.</p>
+<div class="command-line">
+<pre class="no-prompt"><code id="ed-neovim-code">{ "tzfm/rustel-neovim", main = "rustel", lazy = false, opts = {} }</code></pre>
+<button class="copy-button copy-command" type="button" data-copy-target="ed-neovim-code" data-copy-status="ed-neovim-status" data-copy-label="Neovim lazy.nvim spec" aria-label="Copy Neovim lazy.nvim spec" title="Copy snippet to clipboard" hidden>
+<svg width="24" height="25" viewBox="0 0 24 25" aria-hidden="true" focusable="false">
+<path d="M18 20h2v3c0 1-1 2-2 2H2c-.998 0-2-1-2-2V5c0-.911.755-1.667 1.667-1.667h5A3.323 3.323 0 0110 0a3.323 3.323 0 013.333 3.333h5C19.245 3.333 20 4.09 20 5v8.333h-2V9H2v14h16v-3zM3 7h14c0-.911-.793-1.667-1.75-1.667H13.5c-.957 0-1.75-.755-1.75-1.666C11.75 2.755 10.957 2 10 2s-1.75.755-1.75 1.667c0 .911-.793 1.666-1.75 1.666H4.75C3.793 5.333 3 6.09 3 7z"/>
+<path d="M4 19h6v2H4zM12 11H4v2h8zM4 17h4v-2H4zM15 15v-3l-4.5 4.5L15 21v-3l8.027-.032L23 15z"/>
+</svg>
+<span class="copy-feedback" aria-hidden="true">Copied!</span>
+</button>
+</div>
+<p class="copy-status" id="ed-neovim-status" role="status"></p>
 <figure class="shot">
 <video controls muted playsinline loop preload="none" loading="lazy" poster="videos/neovim.png" width="700" height="528" aria-label="A score in Neovim with syntax colors, sounding notes lit, and the visuals drawn in the buffer.">
 <source src="videos/neovim.mp4" type="video/mp4">
 </video>
 </figure>
-<p>Neovim 0.9 or newer, and rustel on your PATH. Ctrl+Enter updates. Ctrl+. stops.</p>
-</section>
+<p class="aside">Neovim 0.9 or newer, and rustel on your PATH. Ctrl+Enter updates. Ctrl+. stops.</p>
+</div>
 
-<section aria-labelledby="vscode">
-<h2 id="vscode"><a class="anchor" href="#vscode" aria-label="Link to VS Code and other editors">#</a> VS Code and other editors</h2>
-<p>The <a href="https://github.com/tzfm/rustel-vscode">rustel-vscode</a> extension plays the score you have open. Hover a function to read its docs. Completion offers methods, sounds, scales, and chords. Lint marks errors as you type. Active notes light up as they sound.</p>
-<p>rustel on your PATH. Ctrl+Enter plays or updates. Ctrl+Shift+Enter plays the selection or current line. Ctrl+. stops. On macOS use Cmd.</p>
-<p>Another editor? <code>rustel lsp --stdio</code> is a built-in language server. Register it for <code>.strudel</code> files in Emacs, Helix, Zed, or any LSP client. The <a href="https://github.com/tzfm/rustel/blob/main/docs/integrations.md#language-server-lsp">integrations guide</a> lists what it supports.</p>
+<div class="ed-panel" id="panel-vscode">
+<p>The <a href="https://marketplace.visualstudio.com/items?itemName=tzfm.rustel-vscode">rustel-vscode</a> extension plays the score you have open. Hover a function to read its docs. Completion offers methods, sounds, scales, and chords. Lint marks errors as you type. Active notes light up as they sound.</p>
+<div class="command-line">
+<pre><code id="ed-vscode-code">code --install-extension tzfm.rustel-vscode</code></pre>
+<button class="copy-button copy-command" type="button" data-copy-target="ed-vscode-code" data-copy-status="ed-vscode-status" data-copy-label="VS Code install command" aria-label="Copy VS Code install command" title="Copy command to clipboard" hidden>
+<svg width="24" height="25" viewBox="0 0 24 25" aria-hidden="true" focusable="false">
+<path d="M18 20h2v3c0 1-1 2-2 2H2c-.998 0-2-1-2-2V5c0-.911.755-1.667 1.667-1.667h5A3.323 3.323 0 0110 0a3.323 3.323 0 013.333 3.333h5C19.245 3.333 20 4.09 20 5v8.333h-2V9H2v14h16v-3zM3 7h14c0-.911-.793-1.667-1.75-1.667H13.5c-.957 0-1.75-.755-1.75-1.666C11.75 2.755 10.957 2 10 2s-1.75.755-1.75 1.667c0 .911-.793 1.666-1.75 1.666H4.75C3.793 5.333 3 6.09 3 7z"/>
+<path d="M4 19h6v2H4zM12 11H4v2h8zM4 17h4v-2H4zM15 15v-3l-4.5 4.5L15 21v-3l8.027-.032L23 15z"/>
+</svg>
+<span class="copy-feedback" aria-hidden="true">Copied!</span>
+</button>
+</div>
+<p class="copy-status" id="ed-vscode-status" role="status"></p>
+<div class="vscode-actions">
+<a class="action-btn" href="https://marketplace.visualstudio.com/items?itemName=tzfm.rustel-vscode">Install from Marketplace →</a>
+<span><a href="https://github.com/tzfm/rustel-vscode">Source</a> · <a href="https://github.com/tzfm/rustel/blob/main/docs/integrations.md#language-server-lsp">LSP guide</a></span>
+</div>
+<dl class="basics">
+<dt>Ctrl+Enter</dt><dd>Play or update in VS Code (Cmd on macOS).</dd>
+<dt>Ctrl+Shift+Enter</dt><dd>Play the selection or current line in VS Code.</dd>
+<dt>Ctrl+.</dt><dd>Stop playback.</dd>
+<dt>rustel lsp --stdio</dt><dd>Built-in language server for Emacs, Helix, Zed, or any LSP client.</dd>
+</dl>
+</div>
+
+<div class="ed-panel" id="panel-browser">
+<p>Runs the Rustel engine directly in your browser at <a href="https://app.rustel.cc" target="_blank" rel="noopener noreferrer">app.rustel.cc</a>. This version is currently under development and may contain bugs.</p>
+<div class="browser-line">
+<a class="action-btn" href="https://app.rustel.cc" target="_blank" rel="noopener noreferrer">Open app.rustel.cc →</a>
+<span>WebAssembly · No install</span>
+</div>
+<dl class="basics">
+<dt>Engine</dt><dd>Rustel compiled to WebAssembly running locally in your browser.</dd>
+<dt>Editor</dt><dd>Active highlights, inline sliders, autocomplete, and Vim mode.</dd>
+<dt>Visuals</dt><dd>Piano roll, scope, spectrum, spiral, punchcard, and 16-orbit mixer.</dd>
+<dt>I/O</dt><dd>Web MIDI, drag-and-drop samples, URL sharing, and offline WAV export.</dd>
+</dl>
+</div>
+</div>
 </section>
 
 <section aria-labelledby="under-the-hood">
@@ -484,43 +761,67 @@
 <p class="aside">The <a href="https://github.com/tzfm/rustel/blob/main/docs/studio.md#shortcuts">Studio guide</a> covers terminal profiles, keyboard fallbacks, and graphics modes.</p>
 </section>
 
-<section aria-labelledby="support">
-<h2 id="support"><a class="anchor" href="#support" aria-label="Link to Support Rustel">#</a> Support Rustel</h2>
-<div class="support-card">
-<p>If Rustel is part of your music-making, consider a donation to support its development. Any amount is appreciated.</p>
-<p class="support-network">Ethereum &amp; EVM chains</p>
-<code class="wallet-address" id="donation-address">0x6900e16f4322130c54Ced2D80c12D396aA6d190f</code>
-<div class="support-actions">
-<button class="copy-button" type="button" id="copy-address" data-copy-target="donation-address" data-copy-status="copy-status" data-copy-label="Ethereum address" hidden>Copy address</button>
-<a href="https://etherscan.io/address/0x6900e16f4322130c54Ced2D80c12D396aA6d190f">View on Etherscan</a>
-</div>
-<p class="support-status" id="copy-status" role="status"></p>
-<p class="support-network">Solana</p>
-<code class="wallet-address" id="solana-address">G4CDtCk27aR1inbFreVKX6JGiAd1sS2RJG4fAatyWyva</code>
-<div class="support-actions">
-<button class="copy-button" type="button" id="copy-solana" data-copy-target="solana-address" data-copy-status="copy-solana-status" data-copy-label="Solana address" hidden>Copy address</button>
-<a href="https://solscan.io/account/G4CDtCk27aR1inbFreVKX6JGiAd1sS2RJG4fAatyWyva">View on Solscan</a>
-</div>
-<p class="support-status" id="copy-solana-status" role="status"></p>
-<p class="support-network">Bitcoin</p>
-<code class="wallet-address" id="bitcoin-address">bc1q37fzxnvrf9s9vlynq9hfmk5tn48qurhs8k78ws</code>
-<div class="support-actions">
-<button class="copy-button" type="button" id="copy-bitcoin" data-copy-target="bitcoin-address" data-copy-status="copy-bitcoin-status" data-copy-label="Bitcoin address" hidden>Copy address</button>
-<a href="https://mempool.space/address/bc1q37fzxnvrf9s9vlynq9hfmk5tn48qurhs8k78ws">View on mempool.space</a>
-</div>
-<p class="support-status" id="copy-bitcoin-status" role="status"></p>
-</div>
-</section>
-
 </main>
 
-<footer>
+<footer id="support">
+<div class="footer-support">
+<p class="donate-note"><strong>Support Rustel</strong> · If Rustel is part of your music-making, any donation is appreciated.</p>
+<div class="donate-bar" role="group" aria-label="Donation address">
+<input type="radio" name="coin" id="coin-eth" checked>
+<input type="radio" name="coin" id="coin-sol">
+<input type="radio" name="coin" id="coin-btc">
+<div class="donate-coins">
+<label for="coin-eth">ETH</label>
+<label for="coin-sol">SOL</label>
+<label for="coin-btc">BTC</label>
+</div>
+<div class="donate-addr-wrap" id="addr-eth">
+<code class="wallet-address" id="donation-address">0x6900e16f4322130c54Ced2D80c12D396aA6d190f</code>
+<button class="copy-button copy-command" type="button" data-copy-target="donation-address" data-copy-status="copy-status" data-copy-label="Ethereum address" aria-label="Copy Ethereum address" title="Copy address to clipboard" hidden>
+<svg width="24" height="25" viewBox="0 0 24 25" aria-hidden="true" focusable="false">
+<path d="M18 20h2v3c0 1-1 2-2 2H2c-.998 0-2-1-2-2V5c0-.911.755-1.667 1.667-1.667h5A3.323 3.323 0 0110 0a3.323 3.323 0 013.333 3.333h5C19.245 3.333 20 4.09 20 5v8.333h-2V9H2v14h16v-3zM3 7h14c0-.911-.793-1.667-1.75-1.667H13.5c-.957 0-1.75-.755-1.75-1.666C11.75 2.755 10.957 2 10 2s-1.75.755-1.75 1.667c0 .911-.793 1.666-1.75 1.666H4.75C3.793 5.333 3 6.09 3 7z"/>
+<path d="M4 19h6v2H4zM12 11H4v2h8zM4 17h4v-2H4zM15 15v-3l-4.5 4.5L15 21v-3l8.027-.032L23 15z"/>
+</svg>
+<span class="copy-feedback" aria-hidden="true">Copied!</span>
+</button>
+</div>
+<div class="donate-addr-wrap" id="addr-sol">
+<code class="wallet-address" id="solana-address">G4CDtCk27aR1inbFreVKX6JGiAd1sS2RJG4fAatyWyva</code>
+<button class="copy-button copy-command" type="button" data-copy-target="solana-address" data-copy-status="copy-status" data-copy-label="Solana address" aria-label="Copy Solana address" title="Copy address to clipboard" hidden>
+<svg width="24" height="25" viewBox="0 0 24 25" aria-hidden="true" focusable="false">
+<path d="M18 20h2v3c0 1-1 2-2 2H2c-.998 0-2-1-2-2V5c0-.911.755-1.667 1.667-1.667h5A3.323 3.323 0 0110 0a3.323 3.323 0 013.333 3.333h5C19.245 3.333 20 4.09 20 5v8.333h-2V9H2v14h16v-3zM3 7h14c0-.911-.793-1.667-1.75-1.667H13.5c-.957 0-1.75-.755-1.75-1.666C11.75 2.755 10.957 2 10 2s-1.75.755-1.75 1.667c0 .911-.793 1.666-1.75 1.666H4.75C3.793 5.333 3 6.09 3 7z"/>
+<path d="M4 19h6v2H4zM12 11H4v2h8zM4 17h4v-2H4zM15 15v-3l-4.5 4.5L15 21v-3l8.027-.032L23 15z"/>
+</svg>
+<span class="copy-feedback" aria-hidden="true">Copied!</span>
+</button>
+</div>
+<div class="donate-addr-wrap" id="addr-btc">
+<code class="wallet-address" id="bitcoin-address">bc1q37fzxnvrf9s9vlynq9hfmk5tn48qurhs8k78ws</code>
+<button class="copy-button copy-command" type="button" data-copy-target="bitcoin-address" data-copy-status="copy-status" data-copy-label="Bitcoin address" aria-label="Copy Bitcoin address" title="Copy address to clipboard" hidden>
+<svg width="24" height="25" viewBox="0 0 24 25" aria-hidden="true" focusable="false">
+<path d="M18 20h2v3c0 1-1 2-2 2H2c-.998 0-2-1-2-2V5c0-.911.755-1.667 1.667-1.667h5A3.323 3.323 0 0110 0a3.323 3.323 0 013.333 3.333h5C19.245 3.333 20 4.09 20 5v8.333h-2V9H2v14h16v-3zM3 7h14c0-.911-.793-1.667-1.75-1.667H13.5c-.957 0-1.75-.755-1.75-1.666C11.75 2.755 10.957 2 10 2s-1.75.755-1.75 1.667c0 .911-.793 1.666-1.75 1.666H4.75C3.793 5.333 3 6.09 3 7z"/>
+<path d="M4 19h6v2H4zM12 11H4v2h8zM4 17h4v-2H4zM15 15v-3l-4.5 4.5L15 21v-3l8.027-.032L23 15z"/>
+</svg>
+<span class="copy-feedback" aria-hidden="true">Copied!</span>
+</button>
+</div>
+<span class="copy-status" id="copy-status" role="status"></span>
+</div>
+</div>
+<div class="footer-inner">
+<div class="footer-left">
 <nav aria-label="Footer">
 <a href="https://github.com/tzfm/rustel">Source on GitHub</a>
 <a href="https://github.com/tzfm/rustel/tree/main/docs">Documentation</a>
 <a href="https://discord.gg/C8kAUU48gR">Discord</a>
 </nav>
 <p>AGPL-3.0-or-later · Built on the <a href="https://strudel.cc">Strudel</a> pattern language.</p>
+</div>
+<a class="tzfm-badge" href="https://github.com/tzfm" aria-label="TZFM Audio Software and Experiments">
+<img class="tzfm-logo" src="tzfm-logo.svg" width="304" height="75" alt="TZFM">
+<span>Audio Software and Experiments</span>
+</a>
+</div>
 </footer>
 
 <script id="clipboard-script">

@@ -30,7 +30,7 @@
 <img class="logo" src="logo.svg" width="740" height="180" alt="Rustel">
 
 <h1>A native live-coding music engine.</h1>
-<p class="lead"><code>rustel</code> runs <a href="#languages">Strudel, Tidal, Mondo, and mini-notation</a> natively in an embedded terminal <a href="#studio">Studio</a>, your <a href="#editors">editor</a>, or the <a href="https://app.rustel.cc" target="_blank" rel="noopener noreferrer">browser (beta)</a>. One binary. No server.</p>
+<p class="lead"><code>rustel</code> runs <a href="#languages">Strudel, Tidal, Mondo, mini-notation, and SuperCollider (experimental)</a> natively in an embedded terminal <a href="#studio">Studio</a>, your <a href="#editors">editor</a>, or the <a href="https://app.rustel.cc" target="_blank" rel="noopener noreferrer">browser (beta)</a>. One binary. No server.</p>
 <p class="lead">Fully compatible with <a href="https://strudel.cc">strudel.cc</a> patterns. Bring your code here, check the <a href="https://github.com/tzfm/rustel/blob/main/docs/compatibility.md">compatibility docs</a>, or join the <a href="https://discord.gg/C8kAUU48gR">TZFM Discord</a>.</p>
 </header>
 
@@ -149,11 +149,13 @@
 <input type="radio" name="lang" id="lang-tidal">
 <input type="radio" name="lang" id="lang-mondo">
 <input type="radio" name="lang" id="lang-mini">
+<input type="radio" name="lang" id="lang-supercollider">
 <div class="tabs">
 <label for="lang-strudel">Strudel (.strudel)</label>
 <label for="lang-tidal">Tidal (.tidal)</label>
 <label for="lang-mondo">Mondo (.mondo)</label>
 <label for="lang-mini">Mini (.mini)</label>
+<label for="lang-supercollider">SuperCollider (.scd)</label>
 </div>
 <div class="cmd" id="cmd-strudel">
 <pre class="code-sample"><code><span class="k">$:</span> <span class="f">s</span><span class="p">(</span><span class="s">"bd*2 ~ bd ~"</span><span class="p">).</span><span class="f">gain</span><span class="p">(</span><span class="n">0.85</span><span class="p">)</span>
@@ -174,13 +176,22 @@
 <pre class="code-sample"><code><span class="s">bd</span><span class="p">*</span><span class="n">2</span> <span class="p">~</span> <span class="s">bd</span> <span class="p">~,</span> <span class="s">hh</span><span class="p">*</span><span class="n">8</span></code></pre>
 <p>Bare mini-notation with zero boilerplate. Great for quick rhythms and sketches.</p>
 </div>
+<div class="cmd" id="cmd-supercollider">
+<pre class="code-sample"><code><span class="f">SynthDef</span><span class="p">(</span><span class="s">\acid</span><span class="p">, { |</span>freq <span class="p">=</span> <span class="n">220</span><span class="p">,</span> amp <span class="p">=</span> <span class="n">0.5</span><span class="p">,</span> cutoff <span class="p">=</span> <span class="n">1200</span><span class="p">|</span>
+  <span class="k">var</span> sig <span class="p">=</span> <span class="f">RLPF</span><span class="p">.</span><span class="f">ar</span><span class="p">(</span><span class="f">Saw</span><span class="p">.</span><span class="f">ar</span><span class="p">(</span>freq<span class="p">),</span> cutoff<span class="p">,</span> <span class="n">0.25</span><span class="p">).</span><span class="f">tanh</span><span class="p">;</span>
+  <span class="k">var</span> env <span class="p">=</span> <span class="f">EnvGen</span><span class="p">.</span><span class="f">kr</span><span class="p">(</span><span class="f">Env</span><span class="p">.</span><span class="f">perc</span><span class="p">(</span><span class="n">0.01</span><span class="p">,</span> <span class="n">0.28</span><span class="p">),</span> doneAction<span class="p">:</span> <span class="n">2</span><span class="p">);</span>
+  <span class="f">Out</span><span class="p">.</span><span class="f">ar</span><span class="p">(</span><span class="n">0</span><span class="p">,</span> <span class="f">Pan2</span><span class="p">.</span><span class="f">ar</span><span class="p">(</span>sig <span class="p">*</span> env <span class="p">*</span> amp<span class="p">,</span> <span class="n">0</span><span class="p">));</span>
+<span class="p">}).</span><span class="f">add</span><span class="p">;</span>
+<span class="f">Pbind</span><span class="p">(</span><span class="s">\instrument</span><span class="p">,</span> <span class="s">\acid</span><span class="p">,</span> <span class="s">\midinote</span><span class="p">,</span> <span class="f">Pseq</span><span class="p">([</span><span class="n">48</span><span class="p">,</span> <span class="n">55</span><span class="p">,</span> <span class="n">60</span><span class="p">,</span> <span class="n">58</span><span class="p">],</span> inf<span class="p">),</span> <span class="s">\dur</span><span class="p">,</span> <span class="n">0.25</span><span class="p">).</span><span class="f">play</span><span class="p">;</span></code></pre>
+<p>Experimental native SuperCollider frontend. Compiles <code>SynthDef</code>, <code>Pbind</code>, and UGen graphs straight to Rust patterns and DSP with no <code>scsynth</code> server.</p>
+</div>
 </div>
 </section>
 
 <section aria-labelledby="features">
 <h2 id="features"><a class="anchor" href="#features" aria-label="Link to Features">#</a> Features</h2>
 <ul class="features">
-<li><b>Four languages</b>: Write scores in Strudel (<code>.strudel</code>), Tidal (<code>.tidal</code>), Mondo (<code>.mondo</code>), or mini-notation (<code>.mini</code>), with full <a href="https://github.com/tzfm/rustel/blob/main/docs/compatibility.md">Strudel compatibility</a> and native Switch Angel extensions.</li>
+<li><b>Five languages</b>: Write scores in Strudel (<code>.strudel</code>), Tidal (<code>.tidal</code>), Mondo (<code>.mondo</code>), mini-notation (<code>.mini</code>), or experimental SuperCollider (<code>.scd</code>), with full <a href="https://github.com/tzfm/rustel/blob/main/docs/compatibility.md">Strudel compatibility</a> and native Switch Angel extensions.</li>
 <li><b>VST3 plugins</b>: Host instruments (<code>.vsti()</code>) and effects (<code>.vst()</code>) with MIDI CC and patterned modulation (<a href="https://github.com/tzfm/rustel/blob/main/docs/plugins.md">plugins guide</a>).</li>
 <li><b>Synths &amp; graphs</b>: Native <a href="https://github.com/tzfm/rustel/blob/main/docs/kabelsalat.md">KabelSalat</a> DSP graphs, <a href="https://github.com/tzfm/rustel/blob/main/docs/csound.md">Csound</a> orchestras, and <a href="https://github.com/tzfm/rustel/blob/main/docs/talkit.md">Talk It!</a> speech synthesis.</li>
 <li><b>Terminal Studio</b>: Live editor with piano roll, scope, spectrum, <a href="https://github.com/tzfm/rustel/blob/main/docs/hydra.md">Hydra</a> visuals, live knobs, mixer, and optional Vim mode.</li>
@@ -194,6 +205,7 @@
 <h2 id="studio"><a class="anchor" href="#studio" aria-label="Link to Studio">#</a> Studio</h2>
 <div class="showroom" role="group" aria-label="Studio showroom">
 <input type="radio" name="clip" id="clip-overview" checked>
+<input type="radio" name="clip" id="clip-languages">
 <input type="radio" name="clip" id="clip-widgets">
 <input type="radio" name="clip" id="clip-visuals">
 <input type="radio" name="clip" id="clip-hydra">
@@ -219,6 +231,7 @@
 
 <div class="clip-nav">
 <label for="clip-overview">Overview</label>
+<label for="clip-languages">Languages</label>
 <label for="clip-widgets">Widgets</label>
 <label for="clip-visuals">Visuals</label>
 <label for="clip-hydra">Hydra</label>
@@ -253,12 +266,29 @@
 </figure>
 <div class="slide-pager">
 <label for="clip-export">← Prev</label>
-<span>1 / 23</span>
-<label for="clip-widgets">Next →</label>
+<span>1 / 24</span>
+<label for="clip-languages">Next →</label>
 </div>
 <div class="slide-copy">
 <h3>Overview</h3>
 <p>Press Ctrl+Enter to update. Same chord as strudel.cc. The piano roll and the scope follow the pattern.</p>
+</div>
+</article>
+
+<article class="slide" id="slide-languages">
+<figure class="shot">
+<video controls muted playsinline loop preload="none" loading="lazy" poster="videos/languages.png" width="700" height="394" aria-label="Studio in split view switching live back and forth between SuperCollider, Strudel, Tidal, and Mondo scenes without stopping playback.">
+<source src="videos/languages.mp4" type="video/mp4">
+</video>
+</figure>
+<div class="slide-pager">
+<label for="clip-overview">← Prev</label>
+<span>2 / 24</span>
+<label for="clip-widgets">Next →</label>
+</div>
+<div class="slide-copy">
+<h3>Languages</h3>
+<p>Switch live between Strudel, Tidal, Mondo, mini-notation, and experimental SuperCollider in the same set. Open a split with Ctrl+E and hand the sound across languages without stopping the clock.</p>
 </div>
 </article>
 
@@ -269,8 +299,8 @@
 </video>
 </figure>
 <div class="slide-pager">
-<label for="clip-overview">← Prev</label>
-<span>2 / 23</span>
+<label for="clip-languages">← Prev</label>
+<span>3 / 24</span>
 <label for="clip-visuals">Next →</label>
 </div>
 <div class="slide-copy">
@@ -287,7 +317,7 @@
 </figure>
 <div class="slide-pager">
 <label for="clip-widgets">← Prev</label>
-<span>3 / 23</span>
+<span>4 / 24</span>
 <label for="clip-hydra">Next →</label>
 </div>
 <div class="slide-copy">
@@ -304,7 +334,7 @@
 </figure>
 <div class="slide-pager">
 <label for="clip-visuals">← Prev</label>
-<span>4 / 23</span>
+<span>5 / 24</span>
 <label for="clip-kitty">Next →</label>
 </div>
 <div class="slide-copy">
@@ -321,7 +351,7 @@
 </figure>
 <div class="slide-pager">
 <label for="clip-hydra">← Prev</label>
-<span>5 / 23</span>
+<span>6 / 24</span>
 <label for="clip-themes">Next →</label>
 </div>
 <div class="slide-copy">
@@ -338,7 +368,7 @@
 </figure>
 <div class="slide-pager">
 <label for="clip-kitty">← Prev</label>
-<span>6 / 23</span>
+<span>7 / 24</span>
 <label for="clip-mixer">Next →</label>
 </div>
 <div class="slide-copy">
@@ -355,7 +385,7 @@
 </figure>
 <div class="slide-pager">
 <label for="clip-themes">← Prev</label>
-<span>7 / 23</span>
+<span>8 / 24</span>
 <label for="clip-input">Next →</label>
 </div>
 <div class="slide-copy">
@@ -372,7 +402,7 @@
 </figure>
 <div class="slide-pager">
 <label for="clip-mixer">← Prev</label>
-<span>8 / 23</span>
+<span>9 / 24</span>
 <label for="clip-midi">Next →</label>
 </div>
 <div class="slide-copy">
@@ -389,7 +419,7 @@
 </figure>
 <div class="slide-pager">
 <label for="clip-input">← Prev</label>
-<span>9 / 23</span>
+<span>10 / 24</span>
 <label for="clip-limiter">Next →</label>
 </div>
 <div class="slide-copy">
@@ -406,7 +436,7 @@
 </figure>
 <div class="slide-pager">
 <label for="clip-midi">← Prev</label>
-<span>10 / 23</span>
+<span>11 / 24</span>
 <label for="clip-mapping">Next →</label>
 </div>
 <div class="slide-copy">
@@ -423,7 +453,7 @@
 </figure>
 <div class="slide-pager">
 <label for="clip-limiter">← Prev</label>
-<span>11 / 23</span>
+<span>12 / 24</span>
 <label for="clip-samples">Next →</label>
 </div>
 <div class="slide-copy">
@@ -440,7 +470,7 @@
 </figure>
 <div class="slide-pager">
 <label for="clip-mapping">← Prev</label>
-<span>12 / 23</span>
+<span>13 / 24</span>
 <label for="clip-sample-rec">Next →</label>
 </div>
 <div class="slide-copy">
@@ -457,7 +487,7 @@
 </figure>
 <div class="slide-pager">
 <label for="clip-samples">← Prev</label>
-<span>13 / 23</span>
+<span>14 / 24</span>
 <label for="clip-chords">Next →</label>
 </div>
 <div class="slide-copy">
@@ -474,7 +504,7 @@
 </figure>
 <div class="slide-pager">
 <label for="clip-sample-rec">← Prev</label>
-<span>14 / 23</span>
+<span>15 / 24</span>
 <label for="clip-reference">Next →</label>
 </div>
 <div class="slide-copy">
@@ -491,7 +521,7 @@
 </figure>
 <div class="slide-pager">
 <label for="clip-chords">← Prev</label>
-<span>15 / 23</span>
+<span>16 / 24</span>
 <label for="clip-generator">Next →</label>
 </div>
 <div class="slide-copy">
@@ -508,7 +538,7 @@
 </figure>
 <div class="slide-pager">
 <label for="clip-reference">← Prev</label>
-<span>16 / 23</span>
+<span>17 / 24</span>
 <label for="clip-sliders">Next →</label>
 </div>
 <div class="slide-copy">
@@ -525,7 +555,7 @@
 </figure>
 <div class="slide-pager">
 <label for="clip-generator">← Prev</label>
-<span>17 / 23</span>
+<span>18 / 24</span>
 <label for="clip-split">Next →</label>
 </div>
 <div class="slide-copy">
@@ -542,7 +572,7 @@
 </figure>
 <div class="slide-pager">
 <label for="clip-sliders">← Prev</label>
-<span>18 / 23</span>
+<span>19 / 24</span>
 <label for="clip-syntax">Next →</label>
 </div>
 <div class="slide-copy">
@@ -559,7 +589,7 @@
 </figure>
 <div class="slide-pager">
 <label for="clip-split">← Prev</label>
-<span>19 / 23</span>
+<span>20 / 24</span>
 <label for="clip-settings">Next →</label>
 </div>
 <div class="slide-copy">
@@ -576,7 +606,7 @@
 </figure>
 <div class="slide-pager">
 <label for="clip-syntax">← Prev</label>
-<span>20 / 23</span>
+<span>21 / 24</span>
 <label for="clip-tapes">Next →</label>
 </div>
 <div class="slide-copy">
@@ -593,7 +623,7 @@
 </figure>
 <div class="slide-pager">
 <label for="clip-settings">← Prev</label>
-<span>21 / 23</span>
+<span>22 / 24</span>
 <label for="clip-take">Next →</label>
 </div>
 <div class="slide-copy">
@@ -612,7 +642,7 @@
 </figure>
 <div class="slide-pager">
 <label for="clip-tapes">← Prev</label>
-<span>22 / 23</span>
+<span>23 / 24</span>
 <label for="clip-export">Next →</label>
 </div>
 <div class="slide-copy">
@@ -629,7 +659,7 @@
 </figure>
 <div class="slide-pager">
 <label for="clip-take">← Prev</label>
-<span>23 / 23</span>
+<span>24 / 24</span>
 <label for="clip-overview">Next →</label>
 </div>
 <div class="slide-copy">

@@ -168,7 +168,8 @@ h2 {
 #lang-strudel:checked ~ .tabs label[for="lang-strudel"],
 #lang-tidal:checked ~ .tabs label[for="lang-tidal"],
 #lang-mondo:checked ~ .tabs label[for="lang-mondo"],
-#lang-mini:checked ~ .tabs label[for="lang-mini"] {
+#lang-mini:checked ~ .tabs label[for="lang-mini"],
+#lang-supercollider:checked ~ .tabs label[for="lang-supercollider"] {
   color: var(--white);
   background: #4a3550;
   font-weight: 700;
@@ -183,7 +184,8 @@ h2 {
 #lang-strudel:focus-visible ~ .tabs label[for="lang-strudel"],
 #lang-tidal:focus-visible ~ .tabs label[for="lang-tidal"],
 #lang-mondo:focus-visible ~ .tabs label[for="lang-mondo"],
-#lang-mini:focus-visible ~ .tabs label[for="lang-mini"] {
+#lang-mini:focus-visible ~ .tabs label[for="lang-mini"],
+#lang-supercollider:focus-visible ~ .tabs label[for="lang-supercollider"] {
   outline: 2px solid var(--cyan);
   outline-offset: -3px;
 }
@@ -202,7 +204,8 @@ h2 {
 #lang-strudel:checked ~ #cmd-strudel,
 #lang-tidal:checked ~ #cmd-tidal,
 #lang-mondo:checked ~ #cmd-mondo,
-#lang-mini:checked ~ #cmd-mini {
+#lang-mini:checked ~ #cmd-mini,
+#lang-supercollider:checked ~ #cmd-supercollider {
   display: block;
 }
 
@@ -532,6 +535,7 @@ main > section > p {
 }
 
 #clip-overview:checked ~ .clip-nav label[for="clip-overview"],
+#clip-languages:checked ~ .clip-nav label[for="clip-languages"],
 #clip-widgets:checked ~ .clip-nav label[for="clip-widgets"],
 #clip-visuals:checked ~ .clip-nav label[for="clip-visuals"],
 #clip-hydra:checked ~ .clip-nav label[for="clip-hydra"],
@@ -565,6 +569,7 @@ main > section > p {
 }
 
 #clip-overview:checked ~ .slides #slide-overview,
+#clip-languages:checked ~ .slides #slide-languages,
 #clip-widgets:checked ~ .slides #slide-widgets,
 #clip-visuals:checked ~ .slides #slide-visuals,
 #clip-hydra:checked ~ .slides #slide-hydra,

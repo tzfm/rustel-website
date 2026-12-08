@@ -148,13 +148,11 @@
 <input type="radio" name="lang" id="lang-strudel" checked>
 <input type="radio" name="lang" id="lang-tidal">
 <input type="radio" name="lang" id="lang-mondo">
-<input type="radio" name="lang" id="lang-mini">
 <input type="radio" name="lang" id="lang-supercollider">
 <div class="tabs">
 <label for="lang-strudel">Strudel (.strudel)</label>
 <label for="lang-tidal">Tidal (.tidal)</label>
 <label for="lang-mondo">Mondo (.mondo)</label>
-<label for="lang-mini">Mini (.mini)</label>
 <label for="lang-supercollider">SuperCollider (.scd)</label>
 </div>
 <div class="cmd" id="cmd-strudel">
@@ -172,10 +170,6 @@
 <span class="k">$</span> <span class="f">note</span> <span class="p">[</span><span class="s">c3 e3 g3 b3</span><span class="p">]</span> <span class="k">#</span> <span class="f">s</span> <span class="s">sawtooth</span> <span class="k">#</span> <span class="f">lpf</span> <span class="n">1200</span> <span class="k">#</span> <span class="f">gain</span> <span class="n">0.3</span></code></pre>
 <p>Mondo notation with bare brackets and <code>#</code> chains. Runs straight through the native engine.</p>
 </div>
-<div class="cmd" id="cmd-mini">
-<pre class="code-sample"><code><span class="s">bd</span><span class="p">*</span><span class="n">2</span> <span class="p">~</span> <span class="s">bd</span> <span class="p">~,</span> <span class="s">hh</span><span class="p">*</span><span class="n">8</span></code></pre>
-<p>Bare mini-notation with zero boilerplate. Great for quick rhythms and sketches.</p>
-</div>
 <div class="cmd" id="cmd-supercollider">
 <pre class="code-sample"><code><span class="f">SynthDef</span><span class="p">(</span><span class="s">\acid</span><span class="p">, { |</span>freq <span class="p">=</span> <span class="n">220</span><span class="p">,</span> amp <span class="p">=</span> <span class="n">0.5</span><span class="p">,</span> cutoff <span class="p">=</span> <span class="n">1200</span><span class="p">|</span>
   <span class="k">var</span> sig <span class="p">=</span> <span class="f">RLPF</span><span class="p">.</span><span class="f">ar</span><span class="p">(</span><span class="f">Saw</span><span class="p">.</span><span class="f">ar</span><span class="p">(</span>freq<span class="p">),</span> cutoff<span class="p">,</span> <span class="n">0.25</span><span class="p">).</span><span class="f">tanh</span><span class="p">;</span>
@@ -191,7 +185,7 @@
 <section aria-labelledby="features">
 <h2 id="features"><a class="anchor" href="#features" aria-label="Link to Features">#</a> Features</h2>
 <ul class="features">
-<li><b>Five languages</b>: Write scores in Strudel (<code>.strudel</code>), Tidal (<code>.tidal</code>), Mondo (<code>.mondo</code>), mini-notation (<code>.mini</code>), or experimental SuperCollider (<code>.scd</code>), with full <a href="https://github.com/tzfm/rustel/blob/main/docs/compatibility.md">Strudel compatibility</a> and native Switch Angel extensions.</li>
+<li><b>Four languages</b>: Write scores in Strudel (<code>.strudel</code>), Tidal (<code>.tidal</code>), Mondo (<code>.mondo</code>), or experimental SuperCollider (<code>.scd</code>), with full <a href="https://github.com/tzfm/rustel/blob/main/docs/compatibility.md">Strudel compatibility</a> and native Switch Angel extensions.</li>
 <li><b>VST3 plugins</b>: Host instruments (<code>.vsti()</code>) and effects (<code>.vst()</code>) with MIDI CC and patterned modulation (<a href="https://github.com/tzfm/rustel/blob/main/docs/plugins.md">plugins guide</a>).</li>
 <li><b>Synths &amp; graphs</b>: Native <a href="https://github.com/tzfm/rustel/blob/main/docs/kabelsalat.md">KabelSalat</a> DSP graphs, <a href="https://github.com/tzfm/rustel/blob/main/docs/csound.md">Csound</a> orchestras, and <a href="https://github.com/tzfm/rustel/blob/main/docs/talkit.md">Talk It!</a> speech synthesis.</li>
 <li><b>Terminal Studio</b>: Live editor with piano roll, scope, spectrum, <a href="https://github.com/tzfm/rustel/blob/main/docs/hydra.md">Hydra</a> visuals, live knobs, mixer, and optional Vim mode.</li>
@@ -288,7 +282,7 @@
 </div>
 <div class="slide-copy">
 <h3>Languages</h3>
-<p>Switch live between Strudel, Tidal, Mondo, mini-notation, and experimental SuperCollider in the same set. Open a split with Ctrl+E and hand the sound across languages without stopping the clock.</p>
+<p>Switch live between Strudel, Tidal, Mondo, and experimental SuperCollider in the same set. Open a split with Ctrl+E and hand the sound across languages without stopping the clock.</p>
 </div>
 </article>
 

@@ -168,7 +168,6 @@ h2 {
 #lang-strudel:checked ~ .tabs label[for="lang-strudel"],
 #lang-tidal:checked ~ .tabs label[for="lang-tidal"],
 #lang-mondo:checked ~ .tabs label[for="lang-mondo"],
-#lang-mini:checked ~ .tabs label[for="lang-mini"],
 #lang-supercollider:checked ~ .tabs label[for="lang-supercollider"] {
   color: var(--white);
   background: #4a3550;
@@ -184,7 +183,6 @@ h2 {
 #lang-strudel:focus-visible ~ .tabs label[for="lang-strudel"],
 #lang-tidal:focus-visible ~ .tabs label[for="lang-tidal"],
 #lang-mondo:focus-visible ~ .tabs label[for="lang-mondo"],
-#lang-mini:focus-visible ~ .tabs label[for="lang-mini"],
 #lang-supercollider:focus-visible ~ .tabs label[for="lang-supercollider"] {
   outline: 2px solid var(--cyan);
   outline-offset: -3px;
@@ -204,7 +202,6 @@ h2 {
 #lang-strudel:checked ~ #cmd-strudel,
 #lang-tidal:checked ~ #cmd-tidal,
 #lang-mondo:checked ~ #cmd-mondo,
-#lang-mini:checked ~ #cmd-mini,
 #lang-supercollider:checked ~ #cmd-supercollider {
   display: block;
 }

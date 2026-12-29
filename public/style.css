@@ -162,6 +162,9 @@ h2 {
 #os-macos:checked ~ .tabs label[for="os-macos"],
 #os-linux:checked ~ .tabs label[for="os-linux"],
 #os-windows:checked ~ .tabs label[for="os-windows"],
+#os-plugins:checked ~ .tabs label[for="os-plugins"],
+#daw-plugin:checked ~ .tabs label[for="daw-plugin"],
+#daw-live:checked ~ .tabs label[for="daw-live"],
 #os-vscode:checked ~ .tabs label[for="os-vscode"],
 #os-neovim:checked ~ .tabs label[for="os-neovim"],
 #os-browser:checked ~ .tabs label[for="os-browser"],
@@ -177,6 +180,9 @@ h2 {
 #os-macos:focus-visible ~ .tabs label[for="os-macos"],
 #os-linux:focus-visible ~ .tabs label[for="os-linux"],
 #os-windows:focus-visible ~ .tabs label[for="os-windows"],
+#os-plugins:focus-visible ~ .tabs label[for="os-plugins"],
+#daw-plugin:focus-visible ~ .tabs label[for="daw-plugin"],
+#daw-live:focus-visible ~ .tabs label[for="daw-live"],
 #os-vscode:focus-visible ~ .tabs label[for="os-vscode"],
 #os-neovim:focus-visible ~ .tabs label[for="os-neovim"],
 #os-browser:focus-visible ~ .tabs label[for="os-browser"],
@@ -196,6 +202,7 @@ h2 {
 #os-macos:checked ~ #cmd-macos,
 #os-linux:checked ~ #cmd-linux,
 #os-windows:checked ~ #cmd-windows,
+#os-plugins:checked ~ #cmd-plugins,
 #os-vscode:checked ~ #cmd-vscode,
 #os-neovim:checked ~ #cmd-neovim,
 #os-browser:checked ~ #cmd-browser,
@@ -320,6 +327,32 @@ h2 {
 .cmd pre code {
   -webkit-user-select: all;
   user-select: all;
+}
+
+#cmd-plugins .basics {
+  margin-top: 0;
+  font-size: 0.875rem;
+}
+
+#cmd-plugins dt {
+  color: var(--white);
+}
+
+.plugin-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+}
+
+.plugin-links label {
+  margin-left: auto;
+  cursor: pointer;
+  accent-color: var(--cyan);
+}
+
+.plugin-demos .shot a {
+  display: block;
 }
 
 .cmd p,
@@ -565,6 +598,8 @@ main > section > p {
   display: none;
 }
 
+#daw-plugin:checked ~ #demo-plugin,
+#daw-live:checked ~ #demo-live,
 #clip-overview:checked ~ .slides #slide-overview,
 #clip-languages:checked ~ .slides #slide-languages,
 #clip-widgets:checked ~ .slides #slide-widgets,
@@ -646,6 +681,10 @@ main > section > p {
 .slide-copy p {
   margin: 0.55rem 0 0;
   font-size: 0.9rem;
+}
+
+.slide-copy p:first-child {
+  margin-top: 0;
 }
 
 .slide-copy .shell {
@@ -745,7 +784,12 @@ main > section > p {
     border-right: 0;
   }
 
-  .tabs label:nth-last-child(-n + 2) {
+  .tabs label:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .tabs label:last-child,
+  .tabs label:nth-last-child(2):nth-child(odd) {
     border-bottom: 0;
   }
 

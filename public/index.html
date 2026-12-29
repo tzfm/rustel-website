@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rustel: native live-coding music engine</title>
-<meta name="description" content="A native Rust engine for live-coding music. Built around the embedded terminal Studio, with CLI, Neovim, VS Code, and a browser app (beta).">
+<meta name="description" content="Live-code music in Rustel Studio, your editor, your DAW or the browser. Choose VST3, CLAP or Max for Live.">
 <meta name="theme-color" content="#14171d">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="240x240">
 <link rel="canonical" href="https://rustel.cc/">
 <meta property="og:title" content="Rustel">
 <meta property="og:site_name" content="Rustel">
-<meta property="og:description" content="A native Rust engine for live-coding music. Built around the embedded terminal Studio, plus CLI, editors, and Browser (beta).">
+<meta property="og:description" content="Live-code music in Rustel Studio, your editor, your DAW or the browser. Choose VST3, CLAP or Max for Live.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rustel.cc/">
 <meta property="og:image" content="https://rustel.cc/og.png">
@@ -30,7 +30,7 @@
 <img class="logo" src="logo.svg" width="740" height="180" alt="Rustel">
 
 <h1>A native live-coding music engine.</h1>
-<p class="lead"><code>rustel</code> runs <a href="#languages">Strudel, Tidal, Mondo, and SuperCollider (experimental)</a> natively in an embedded terminal <a href="#studio">Studio</a>, your <a href="#editors">editor</a>, or the <a href="https://app.rustel.cc" target="_blank" rel="noopener noreferrer">browser (beta)</a>. One binary. No server.</p>
+<p class="lead"><code>rustel</code> runs <a href="#languages">Strudel, Tidal, Mondo, and SuperCollider</a> in <a href="#studio">Studio</a>, your <a href="#editors">editor</a>, or the <a href="https://app.rustel.cc" target="_blank" rel="noopener noreferrer">browser</a>. Play in your DAW with <a href="#daw-plugins">VST3, CLAP or Max for Live</a>.</p>
 <p class="lead">Fully compatible with <a href="https://strudel.cc">strudel.cc</a> patterns. Bring your code here, check the <a href="https://github.com/tzfm/rustel/blob/main/docs/compatibility.md">compatibility docs</a>, or join the <a href="https://discord.gg/C8kAUU48gR">TZFM Discord</a>.</p>
 </header>
 
@@ -42,6 +42,7 @@
 <input type="radio" name="os" id="os-macos" checked>
 <input type="radio" name="os" id="os-linux">
 <input type="radio" name="os" id="os-windows">
+<input type="radio" name="os" id="os-plugins">
 <input type="radio" name="os" id="os-vscode">
 <input type="radio" name="os" id="os-neovim">
 <input type="radio" name="os" id="os-browser">
@@ -49,9 +50,10 @@
 <label for="os-macos">macOS</label>
 <label for="os-linux">Linux / WSL</label>
 <label for="os-windows">Windows</label>
+<label for="os-plugins">DAW plugins</label>
 <label for="os-vscode">VS Code</label>
 <label for="os-neovim">Neovim</label>
-<label for="os-browser">Browser (beta)</label>
+<label for="os-browser">Browser</label>
 </div>
 <div class="cmd" id="cmd-macos">
 <div class="command-line">
@@ -101,6 +103,17 @@
 <p>Windows 10+ x86_64 · <a href="https://github.com/tzfm/rustel/blob/main/rustelup/README.md">Installation guide</a> · <a href="https://github.com/tzfm/rustel/blob/main/docs/building.md">Build from source</a></p>
 <p>No install yet? Try it at <a href="https://vm.rustel.cc">vm.rustel.cc</a>: the same studio, on Linux, in your browser. Sound runs much slower there than on a native install.</p>
 </div>
+<div class="cmd" id="cmd-plugins">
+<dl class="basics">
+<dt>Download</dt>
+<dd><a href="https://github.com/tzfm/rustel-audio-plugin/releases/latest/download/Rustel-macos-universal.zip">macOS</a> · <a href="https://github.com/tzfm/rustel-audio-plugin/releases/latest/download/Rustel-windows-x64.zip">Windows x64</a> · <a href="https://github.com/tzfm/rustel-audio-plugin/releases/latest/download/Rustel-linux-x64.zip">Linux x64</a></dd>
+<dt>VST3 &amp; CLAP</dt>
+<dd>Extract the ZIP. Copy <code>Rustel.vst3</code> or <code>Rustel.clap</code> from its folder to the matching plugin directory and rescan in your DAW. The macOS plugins are universal.</dd>
+<dt>Max for Live</dt>
+<dd>On Windows x64 or Apple silicon, open the <code>Max for Live</code> folder. Copy the whole <code>Devices</code> folder to your Live 12 User Library. Drag <code>rustel.amxd</code> onto a MIDI track.</dd>
+</dl>
+<p><a href="#daw-plugins">Watch the demos</a> · <a href="https://github.com/tzfm/rustel-audio-plugin#stereo-outputs">Routing</a> · <a href="https://github.com/tzfm/rustel-audio-plugin/blob/main/max/INSTALL.md">Live setup</a> · <a href="https://github.com/tzfm/rustel-audio-plugin/releases/latest">Release notes</a></p>
+</div>
 <div class="cmd" id="cmd-vscode">
 <div class="command-line">
 <pre><code id="install-vscode">code --install-extension tzfm.rustel-vscode</code></pre>
@@ -137,7 +150,7 @@
 <a class="action-btn" href="https://app.rustel.cc" target="_blank" rel="noopener noreferrer">Open app.rustel.cc →</a>
 <span>WebAssembly · No install</span>
 </div>
-<p>Runs the Rustel engine directly in your browser. This version is currently under development and may contain bugs.</p>
+<p>Run rustel directly in your browser.</p>
 </div>
 </div>
 </section>
@@ -178,7 +191,7 @@
   <span class="f">Out</span><span class="p">.</span><span class="f">ar</span><span class="p">(</span><span class="n">0</span><span class="p">,</span> <span class="f">Pan2</span><span class="p">.</span><span class="f">ar</span><span class="p">(</span>sig <span class="p">*</span> env <span class="p">*</span> amp<span class="p">,</span> <span class="n">0</span><span class="p">));</span>
 <span class="p">}).</span><span class="f">add</span><span class="p">;</span>
 <span class="f">Pbind</span><span class="p">(</span><span class="s">\instrument</span><span class="p">,</span> <span class="s">\acid</span><span class="p">,</span> <span class="s">\midinote</span><span class="p">,</span> <span class="f">Pseq</span><span class="p">([</span><span class="n">48</span><span class="p">,</span> <span class="n">55</span><span class="p">,</span> <span class="n">60</span><span class="p">,</span> <span class="n">58</span><span class="p">],</span> inf<span class="p">),</span> <span class="s">\dur</span><span class="p">,</span> <span class="n">0.25</span><span class="p">).</span><span class="f">play</span><span class="p">;</span></code></pre>
-<p>Experimental native SuperCollider frontend with no <code>scsynth</code> server — standalone <code>.scd</code> or inline <code>SynthDef</code>s via <code>scd`…`</code> inside Strudel.</p>
+<p>rustel runs SuperCollider natively without a <code>scsynth</code> server. Open a <code>.scd</code> file or define a <code>SynthDef</code> inside a Strudel <code>scd`…`</code> block.</p>
 </div>
 </div>
 </section>
@@ -283,7 +296,7 @@
 </div>
 <div class="slide-copy">
 <h3>Languages</h3>
-<p>Switch live between Strudel, Tidal, Mondo, and experimental SuperCollider in the same set. Open a split with Ctrl+E and hand the sound across languages without stopping the clock.</p>
+<p>Switch between Strudel, Tidal, Mondo, and SuperCollider in the same set. Press Ctrl+E to open a split and change languages without stopping playback.</p>
 </div>
 </article>
 
@@ -675,6 +688,39 @@
 </dl>
 </section>
 
+<section aria-labelledby="daw-plugins">
+<h2 id="daw-plugins"><a class="anchor" href="#daw-plugins" aria-label="Link to DAW plugins">#</a> DAW plugins</h2>
+<div class="showroom plugin-demos" role="group" aria-label="DAW plugin demos">
+<input type="radio" name="daw" id="daw-plugin" checked>
+<input type="radio" name="daw" id="daw-live">
+<div class="tabs">
+<label for="daw-plugin">VST3 &amp; CLAP</label>
+<label for="daw-live">Max for Live</label>
+</div>
+<div class="slide" id="demo-plugin">
+<figure class="shot">
+<a href="videos/rustel.gif"><img src="videos/rustel.png" width="896" height="322" loading="lazy" alt="At 150 BPM, rustel switches from Flux to Bloom. A third orbit lights up and Hydra turns blue waves into a pink and gold kaleidoscope."></a>
+</figure>
+<div class="slide-copy">
+<p>Switch from Flux to Bloom on the beat with Pattern automation. Bloom adds a third orbit. Tail controls how long Flux rings out.</p>
+</div>
+</div>
+<div class="slide" id="demo-live">
+<figure class="shot">
+<a href="videos/rustel-live.gif"><img src="videos/rustel-live.png" width="1056" height="586" loading="lazy" alt="The rustel editor opens above Ableton Live’s Device View. Adding .orbit(2) moves the kick to its own meter."></a>
+</figure>
+<div class="slide-copy">
+<p>Write a pattern in Live’s Device View. Click the code to expand the editor, then add <code>.orbit(2)</code> to send the kick to outputs 7/8.</p>
+</div>
+</div>
+</div>
+<p class="aside plugin-links">
+<a href="#install" id="install-plugins" aria-label="Install DAW plugins">Install ↑</a>
+<a href="https://github.com/tzfm/rustel-audio-plugin" aria-label="Source for DAW plugins">Source</a>
+<label hidden><input type="checkbox" id="animate-plugins"> Animate demos</label>
+</p>
+</section>
+
 <section aria-labelledby="editors">
 <h2 id="editors"><a class="anchor" href="#editors" aria-label="Link to Command line, editors and browser">#</a> Command line, editors &amp; browser</h2>
 <div class="showroom" role="group" aria-label="Command line, editors and browser">
@@ -686,7 +732,7 @@
 <label for="ed-cli">Command line</label>
 <label for="ed-neovim">Neovim</label>
 <label for="ed-vscode">VS Code &amp; LSP</label>
-<label for="ed-browser">Browser (beta)</label>
+<label for="ed-browser">Browser</label>
 </div>
 
 <div class="ed-panel" id="panel-cli">
@@ -759,7 +805,7 @@
 </div>
 
 <div class="ed-panel" id="panel-browser">
-<p>Runs the Rustel engine directly in your browser at <a href="https://app.rustel.cc" target="_blank" rel="noopener noreferrer">app.rustel.cc</a>. This version is currently under development and may contain bugs.</p>
+<p>Run rustel directly in your browser at <a href="https://app.rustel.cc" target="_blank" rel="noopener noreferrer">app.rustel.cc</a>.</p>
 <div class="browser-line">
 <a class="action-btn" href="https://app.rustel.cc" target="_blank" rel="noopener noreferrer">Open app.rustel.cc →</a>
 <span>WebAssembly · No install</span>
@@ -901,12 +947,28 @@ var os = /win/i.test(platform) ? "windows"
   : /mac/i.test(platform) ? "macos"
   : /linux|x11/i.test(platform) ? "linux" : null;
 if (os) document.getElementById("os-" + os).checked = true;
+document.getElementById("install-plugins").addEventListener("click", function () {
+  document.getElementById("os-plugins").checked = true;
+});
 </script>
 <script>
 (function () {
   var clips = document.querySelectorAll("figure.studio video, figure.shot video");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var saveData = navigator.connection && navigator.connection.saveData;
+  var animate = document.getElementById("animate-plugins");
+  animate.checked = !reduce && !saveData;
+  document.querySelectorAll(".plugin-demos .shot a").forEach(function (link) {
+    var image = link.querySelector("img");
+    var still = image.src;
+    function update() {
+      image.src = animate.checked ? link.href : still;
+    }
+    animate.addEventListener("change", update);
+    update();
+  });
+  animate.parentElement.hidden = false;
+
   if (!clips.length || reduce || saveData || !("IntersectionObserver" in window)) return;
   var automaticPauses = new WeakMap();
   var touch = window.matchMedia("(hover: none)").matches;
